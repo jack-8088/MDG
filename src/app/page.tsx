@@ -142,7 +142,7 @@ export default function HomePage() {
                 Our team of experienced and compassionate practitioners is here to guide you on your path to wellness.
               </p>
             </div>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2 max-w-4xl mx-auto">
+            <div className="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
               {doctors.map((doctor) => (
                 <Card key={doctor.id} className="overflow-hidden text-center">
                   <div className="bg-primary/20 h-32" />
@@ -165,7 +165,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="book" className="py-12 md:py-24 bg-secondary">
+        <section id="book" className="py-12 md:py-24 bg-background">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Book an Appointment</h2>
