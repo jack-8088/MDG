@@ -30,7 +30,7 @@ export default function HomePage() {
     <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
         <div className="container mx-auto flex h-16 items-center px-4 md:px-6">
-          <Link href="/" className="flex items-center gap-2 mr-auto">
+          <Link href="/" className="flex items-center gap-2 mr-6">
             <Icons.logo className="h-8 w-8 text-primary" />
             <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi-Speciality</span>
           </Link>
@@ -62,7 +62,7 @@ export default function HomePage() {
             />
           }
           <div className="absolute inset-0 bg-black/50" />
-          <div className="relative container px-4 md:px-6 z-10">
+          <div className="relative container px-4 md:px-6 z-10 flex flex-col items-center">
             <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter">
               Holistic Health, Modern Care
             </h1>
@@ -83,7 +83,7 @@ export default function HomePage() {
               src={servicesBgImage.imageUrl}
               alt={servicesBgImage.description}
               fill
-              className="object-cover object-center opacity-20"
+              className="object-cover object-center opacity-10"
               data-ai-hint={servicesBgImage.imageHint}
             />
           )}
@@ -181,21 +181,25 @@ export default function HomePage() {
         </section>
 
         <section id="book" className="py-12 md:py-24 bg-primary/10">
-          <div className="container mx-auto px-4 md:px-6">
+          <div className="container mx-auto px-4 md:px-6 flex flex-col items-center">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Book an Appointment</h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
                 Take the first step towards better health. Fill out the form below to request an appointment.
               </p>
             </div>
-            <Card className="max-w-2xl mx-auto shadow-2xl bg-card">
+            <Card className="max-w-2xl w-full mx-auto shadow-2xl bg-card">
                 <CardContent className="pt-6">
                     <form className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
                             <Label htmlFor="name">Full Name</Label>
                             <Input id="name" placeholder="John Doe" />
                         </div>
-                        <div className="space-y-2">
+                         <div className="space-y-2">
+                            <Label htmlFor="phone">Mobile Number</Label>
+                            <Input id="phone" type="tel" placeholder="(+91) 123-456-7890" />
+                        </div>
+                        <div className="space-y-2 md:col-span-2">
                             <Label htmlFor="email">Email</Label>
                             <Input id="email" type="email" placeholder="john@example.com" />
                         </div>
@@ -238,14 +242,14 @@ export default function HomePage() {
         </section>
 
         <section id="contact" className="py-12 md:py-24 bg-secondary">
-          <div className="container mx-auto px-4 md:px-6">
+          <div className="container mx-auto px-4 md:px-6 flex flex-col items-center">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Contact & Location</h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
                 We're here to help. Reach out to us or visit our clinic.
               </p>
             </div>
-            <div className="grid md:grid-cols-2 gap-8 items-center max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-8 items-center max-w-5xl w-full mx-auto">
               <div>
                 <Card>
                   <CardHeader>
@@ -301,3 +305,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
