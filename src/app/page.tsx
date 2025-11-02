@@ -50,7 +50,7 @@ export default function HomePage() {
             <p className="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-white/90">
               Discover a new standard in multi-speciality healthcare. Our expert team is dedicated to your well-being, offering personalized and comprehensive treatment plans.
             </p>
-            <Button asChild size="lg" className="mt-8">
+            <Button asChild size="lg" className="mt-8 transition-transform duration-300 ease-in-out hover:scale-105">
               <Link href="/login">Book Your Appointment</Link>
             </Button>
           </div>
