@@ -241,7 +241,7 @@ export default function HomePage() {
                       <MapPin className="h-6 w-6 text-primary mt-1" />
                       <div>
                         <h3 className="font-semibold">Address</h3>
-                        <p className="text-muted-foreground">M.D.G Multi-Speciality, near Z.P. School, Rethare Budruk, Satara, Tal-Karad, Maharashtra 415108, India</p>
+                        <p className="text-muted-foreground">1, Landmark District sport club, Rajiv Gandhi Nagar opp ONGC building Gate, Mumbai, Maharashtra 400017</p>
                       </div>
                     </div>
                     <div className="flex items-start gap-4">
@@ -263,7 +263,7 @@ export default function HomePage() {
               </div>
               <div className="rounded-lg overflow-hidden aspect-video">
                 <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3803.50428399587!2d74.15286307592966!3d17.24151120612068!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc183b5d7b56d33%3A0x8f24b85c1b7f0b4d!2sM.D.G%20Multi-Speciality!5e0!3m2!1sen!2sin!4v1721503792379!5m2!1sen!2sin"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.83541780518!2d72.82786981490108!3d19.07094098709056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c911145f32b7%3A0x15a7824855845239!2sONGC%20Colony%2C%20Bandra%20West!5e0!3m2!1sen!2sin!4v1628085185934!5m2!1sen!2sin"
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
@@ -286,5 +286,7 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
 
     
