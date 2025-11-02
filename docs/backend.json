@@ -1,0 +1,505 @@
+{
+  "entities": {
+    "Patient": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Patient",
+      "type": "object",
+      "description": "Represents a patient in the HomeoCare Hub system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Patient entity."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the patient."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the patient."
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "description": "The date of birth of the patient.",
+          "format": "date-time"
+        },
+        "gender": {
+          "type": "string",
+          "description": "The gender of the patient."
+        },
+        "contactNumber": {
+          "type": "string",
+          "description": "The contact number of the patient."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the patient.",
+          "format": "email"
+        },
+        "address": {
+          "type": "string",
+          "description": "The address of the patient."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "dateOfBirth",
+        "gender",
+        "contactNumber",
+        "email",
+        "address"
+      ]
+    },
+    "Doctor": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Doctor",
+      "type": "object",
+      "description": "Represents a doctor or practitioner in the HomeoCare Hub system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Doctor entity."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the doctor."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the doctor."
+        },
+        "specialization": {
+          "type": "string",
+          "description": "The specialization of the doctor."
+        },
+        "contactNumber": {
+          "type": "string",
+          "description": "The contact number of the doctor."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the doctor.",
+          "format": "email"
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "specialization",
+        "contactNumber",
+        "email"
+      ]
+    },
+    "Appointment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Appointment",
+      "type": "object",
+      "description": "Represents an appointment scheduled in the HomeoCare Hub system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Appointment entity."
+        },
+        "patientId": {
+          "type": "string",
+          "description": "Reference to Patient. (Relationship: Patient 1:N Appointment)"
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "Reference to Doctor. (Relationship: Doctor 1:N Appointment)"
+        },
+        "appointmentDateTime": {
+          "type": "string",
+          "description": "The date and time of the appointment.",
+          "format": "date-time"
+        },
+        "reason": {
+          "type": "string",
+          "description": "The reason for the appointment."
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the appointment (e.g., scheduled, confirmed, completed, cancelled)."
+        }
+      },
+      "required": [
+        "id",
+        "patientId",
+        "doctorId",
+        "appointmentDateTime",
+        "reason",
+        "status"
+      ]
+    },
+    "MedicalRecord": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MedicalRecord",
+      "type": "object",
+      "description": "Represents a patient's medical record in the HomeoCare Hub system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the MedicalRecord entity."
+        },
+        "patientId": {
+          "type": "string",
+          "description": "Reference to Patient. (Relationship: Patient 1:N MedicalRecord)"
+        },
+        "recordDate": {
+          "type": "string",
+          "description": "The date when the record was created.",
+          "format": "date-time"
+        },
+        "chiefComplaint": {
+          "type": "string",
+          "description": "The patient's chief complaint."
+        },
+        "symptoms": {
+          "type": "string",
+          "description": "The symptoms experienced by the patient."
+        },
+        "diagnosis": {
+          "type": "string",
+          "description": "The diagnosis made by the doctor."
+        },
+        "prescription": {
+          "type": "string",
+          "description": "The prescription given to the patient."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional notes or observations."
+        }
+      },
+      "required": [
+        "id",
+        "patientId",
+        "recordDate",
+        "chiefComplaint",
+        "symptoms",
+        "diagnosis",
+        "prescription"
+      ]
+    },
+    "Remedy": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Remedy",
+      "type": "object",
+      "description": "Represents a homeopathic remedy in the HomeoCare Hub system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Remedy entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the remedy."
+        },
+        "latinName": {
+          "type": "string",
+          "description": "The latin name of the remedy."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the remedy."
+        },
+        "materiaMedica": {
+          "type": "string",
+          "description": "Materia medica information for the remedy."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "latinName",
+        "description",
+        "materiaMedica"
+      ]
+    },
+    "RepertoryRubric": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RepertoryRubric",
+      "type": "object",
+      "description": "Represents a rubric in a repertory in the HomeoCare Hub system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RepertoryRubric entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the rubric."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the rubric."
+        },
+        "remedyIds": {
+          "type": "array",
+          "description": "References to Remedies associated with this rubric. (Relationship: RepertoryRubric N:N Remedy)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ]
+    },
+    "CaseHistory": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CaseHistory",
+      "type": "object",
+      "description": "Represents a detailed case history for a patient, capturing constitutional and symptomatic information.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CaseHistory entity."
+        },
+        "patientId": {
+          "type": "string",
+          "description": "Reference to Patient. (Relationship: Patient 1:N CaseHistory)"
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "Reference to Doctor who created the case history. (Relationship: Doctor 1:N CaseHistory)"
+        },
+        "dateCreated": {
+          "type": "string",
+          "description": "The date the case history was created.",
+          "format": "date-time"
+        },
+        "constitutionalInformation": {
+          "type": "string",
+          "description": "Detailed information about the patient's constitution (physical, mental, and emotional attributes)."
+        },
+        "symptomProgression": {
+          "type": "string",
+          "description": "A description of the symptom progression over time."
+        },
+        "repertoryRubricIds": {
+          "type": "array",
+          "description": "References to RepertoryRubrics used in the case analysis. (Relationship: CaseHistory N:N RepertoryRubric)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "suggestedRemedyIds": {
+          "type": "array",
+          "description": "References to suggested Remedies based on case analysis. (Relationship: CaseHistory N:N Remedy)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "patientId",
+        "doctorId",
+        "dateCreated",
+        "constitutionalInformation",
+        "symptomProgression"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "Patient",
+          "schema": {
+            "$ref": "#/backend/entities/Patient"
+          },
+          "description": "Stores patient data. Path-based ownership for private user data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the patient."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/appointments/{appointmentId}",
+        "definition": {
+          "entityName": "Appointment",
+          "schema": {
+            "$ref": "#/backend/entities/Appointment"
+          },
+          "description": "Stores appointments for a specific patient. Path-based ownership, ensuring only the patient and authorized doctors can access.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the patient."
+            },
+            {
+              "name": "appointmentId",
+              "description": "The unique identifier of the appointment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/medicalRecords/{medicalRecordId}",
+        "definition": {
+          "entityName": "MedicalRecord",
+          "schema": {
+            "$ref": "#/backend/entities/MedicalRecord"
+          },
+          "description": "Stores medical records for a specific patient. Path-based ownership, ensuring only the patient and authorized doctors can access.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the patient."
+            },
+            {
+              "name": "medicalRecordId",
+              "description": "The unique identifier of the medical record."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/doctors/{doctorId}",
+        "definition": {
+          "entityName": "Doctor",
+          "schema": {
+            "$ref": "#/backend/entities/Doctor"
+          },
+          "description": "Stores doctor data. Accessible by admins and the doctor themselves.",
+          "params": [
+            {
+              "name": "doctorId",
+              "description": "The unique identifier of the doctor."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/caseHistories/{caseHistoryId}",
+        "definition": {
+          "entityName": "CaseHistory",
+          "schema": {
+            "$ref": "#/backend/entities/CaseHistory"
+          },
+          "description": "Stores case histories. Includes denormalized patientId and doctorId for access control.",
+          "params": [
+            {
+              "name": "caseHistoryId",
+              "description": "The unique identifier of the case history."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/remedies/{remedyId}",
+        "definition": {
+          "entityName": "Remedy",
+          "schema": {
+            "$ref": "#/backend/entities/Remedy"
+          },
+          "description": "Stores remedy information. Publicly readable.",
+          "params": [
+            {
+              "name": "remedyId",
+              "description": "The unique identifier of the remedy."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/repertoryRubrics/{rubricId}",
+        "definition": {
+          "entityName": "RepertoryRubric",
+          "schema": {
+            "$ref": "#/backend/entities/RepertoryRubric"
+          },
+          "description": "Stores repertory rubric information. Publicly readable.",
+          "params": [
+            {
+              "name": "rubricId",
+              "description": "The unique identifier of the repertory rubric."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "admin",
+          "schema": {
+            "$ref": "#/backend/entities/Patient"
+          },
+          "description": "Indicates admin role. Existence-based role assignment.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the admin user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_doctor/{userId}",
+        "definition": {
+          "entityName": "doctor",
+          "schema": {
+            "$ref": "#/backend/entities/Doctor"
+          },
+          "description": "Indicates doctor role. Existence-based role assignment.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the doctor user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/public_doctors/{doctorId}",
+        "definition": {
+          "entityName": "Doctor",
+          "schema": {
+            "$ref": "#/backend/entities/Doctor"
+          },
+          "description": "Stores publicly accessible doctor information for general access. Data is copied from /doctors/{doctorId}.",
+          "params": [
+            {
+              "name": "doctorId",
+              "description": "The unique identifier of the doctor."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/services/{serviceId}",
+        "definition": {
+          "entityName": "Service",
+          "schema": {
+            "$ref": "#/backend/entities/Patient"
+          },
+          "description": "Stores information about provided services. Publicly readable.",
+          "params": [
+            {
+              "name": "serviceId",
+              "description": "The unique identifier of the service."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the HomeoCare Hub application, focusing on secure access, scalability, and clear authorization. It adheres to the principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters).\n\n*   **Authorization Independence:**  Denormalization is extensively used to avoid `get()` calls in security rules. For example, access to appointments and medical records is governed by denormalizing the patient and doctor information directly into these documents.\n*   **Clarity of Intent:**  The structure uses explicit path-based ownership (`/users/{userId}/...`) for private user data and membership maps (`members: {uid: role}`) for collaborative data.\n*   **DBAC (No Custom Claims):**  User roles (admin, doctor) are stored in dedicated collections (`/roles_admin/{uid}`, `/roles_doctor/{uid}`), eliminating the need for custom claims and simplifying security rules.\n*   **QAPs (Rules are not Filters):** Structural Segregation is used to enforce that all documents in a collection share the same security requirements.  For instance, public information like doctor profiles are stored separately from private patient data.\n\nThe structure uses hierarchical paths for user-owned data (e.g., `/users/{userId}/appointments/{appointmentId}`) to efficiently manage ownership and access. Consistent naming conventions and explicit state modeling (using a `status` field) enhance data clarity and predictability.  The use of membership maps for collaborative entities ensures clear authorization and avoids complex rule logic.\n\nTo support the request for general access with information about provided services and doctors, a separate collection `/public_doctors` is created. Doctor data intended for general access is copied into this collection. Similarly, information about provided services can be stored in a separate `/services` collection with open read access."
+  }
+}
