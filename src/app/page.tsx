@@ -23,6 +23,7 @@ const { placeholderImages } = placeholderData;
 
 export default function HomePage() {
   const heroImage = placeholderImages.find(p => p.id === 'home-hero');
+  const servicesBgImage = placeholderImages.find(p => p.id === 'services-background');
   const [date, setDate] = useState<Date>();
 
   return (
@@ -76,8 +77,17 @@ export default function HomePage() {
            </div>
         </section>
 
-        <section id="services" className="py-12 md:py-24 bg-secondary">
-          <div className="container px-4 md:px-6">
+        <section id="services" className="relative py-12 md:py-24">
+          {servicesBgImage && (
+            <Image
+              src={servicesBgImage.imageUrl}
+              alt={servicesBgImage.description}
+              fill
+              className="object-cover blur-sm opacity-10"
+              data-ai-hint={servicesBgImage.imageHint}
+            />
+          )}
+          <div className="relative container mx-auto px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Services</h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
@@ -86,7 +96,7 @@ export default function HomePage() {
             </div>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 max-w-5xl mx-auto">
               {services.map((service) => (
-                <Card key={service.title} className="text-center">
+                <Card key={service.title} className="text-center bg-background/80">
                   <CardHeader>
                     <div className="mx-auto bg-primary/20 text-primary p-3 rounded-full w-fit">
                       {service.icon === 'Stethoscope' && <Stethoscope className="h-8 w-8" />}
@@ -105,8 +115,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="doctors" className="py-12 md:py-24 bg-background">
-          <div className="container px-4 md:px-6">
+        <section id="doctors" className="py-12 md:py-24 bg-secondary">
+          <div className="container mx-auto px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Meet Our Doctors</h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
@@ -136,8 +146,8 @@ export default function HomePage() {
           </div>
         </section>
         
-        <section id="diseases" className="py-12 md:py-24 bg-secondary">
-          <div className="container px-4 md:px-6">
+        <section id="diseases" className="py-12 md:py-24 bg-background">
+          <div className="container mx-auto px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Common Conditions We Address</h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
@@ -171,7 +181,7 @@ export default function HomePage() {
         </section>
 
         <section id="book" className="py-12 md:py-24 bg-primary/10">
-          <div className="container px-4 md:px-6">
+          <div className="container mx-auto px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Book an Appointment</h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
@@ -228,7 +238,7 @@ export default function HomePage() {
         </section>
 
         <section id="contact" className="py-12 md:py-24 bg-secondary">
-          <div className="container px-4 md:px-6">
+          <div className="container mx-auto px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Contact & Location</h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
@@ -291,6 +301,8 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
 
     
 

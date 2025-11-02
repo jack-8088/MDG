@@ -7,6 +7,12 @@
       "imageHint": "homeopathy herbs"
     },
     {
+      "id": "services-background",
+      "description": "A background image showing a mortar and pestle with herbs, suggesting natural remedies.",
+      "imageUrl": "https://images.unsplash.com/photo-1589922026518-724d8345c225?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxoZXJicyUyMG1vcnRhcnxlbnwwfHx8fDE3NjIxNDkwODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "herbs mortar"
+    },
+    {
       "id": "login-background",
       "description": "Abstract blue and purple background representing technology and health.",
       "imageUrl": "https://images.unsplash.com/photo-1597773150796-e5c14ebecbf5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGJsdWV8ZW58MHx8fHwxNzYxOTY5NTg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -57,97 +63,97 @@
     {
       "id": "remedy-aconite",
       "description": "Image of Aconite flower.",
-      "imageUrl": "https://images.unsplash.com/photo-1590409110658-63c832ff80fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb25rc2hvb2QlMjBmbG93ZXJ8ZW58MHx8fHwxNzYyMDc3MTgwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1590409110658-63c832ff80fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb25rc2hvb2QlMjBmbG93ZXJ8ZW58MHx8fHwxNzYyMDc3MTgwfDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "monkshood flower"
     },
     {
       "id": "remedy-belladonna",
       "description": "Image of Belladonna plant.",
-      "imageUrl": "https://images.unsplash.com/photo-1565151962902-97043eae14ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkZWFkbHklMjBuaWdodHNoYWRlfGVufDB8fHx8MTc2MjA3NzE4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1565151962902-97043eae14ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkZWFkbHklMjBuaWdodHNoYWRlfGVufDB8fHx8MTc2MjA3NzE4MHww&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "deadly nightshade"
     },
     {
       "id": "remedy-chamomilla",
       "description": "Image of Chamomile flowers.",
-      "imageUrl": "https://images.unsplash.com/photo-1631037958943-f6c220c4703a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2hhbW9taWxlJTIwZmxvd2Vyc3xlbnwwfHx8fDE3NjIwMTgxMjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1631037958943-f6c220c4703a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2hhbW9taWxlJTIwZmxvd2Vyc3xlbnwwfHx8fDE3NjIwMTgxMjl8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "chamomile flowers"
     },
     {
       "id": "remedy-pulsatilla",
       "description": "Image of Pulsatilla flower.",
-      "imageUrl": "https://images.unsplash.com/photo-1690877468038-2a3c4e0f387f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwYXNxdWUlMjBmbG93ZXJ8ZW58MHx8fHwxNzYyMDc3MTgwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1690877468038-2a3c4e0f387f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwYXNxdWUlMjBmbG93ZXJ8ZW58MHx8fHwxNzYyMDc3MTgwfDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "pasque flower"
     },
     {
       "id": "remedy-nux-vomica",
       "description": "Image of Nux Vomica seeds.",
-      "imageUrl": "https://images.unsplash.com/photo-1749682050853-383eb4355379?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHJ5Y2huaW5lJTIwdHJlZXxlbnwwfHx8fDE3NjIwNzcxODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1749682050853-383eb4355379?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHJ5Y2huaW5lJTIwdHJlZXxlbnwwfHx8fDE3NjIwNzcxODB8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "strychnine tree"
     },
     {
       "id": "remedy-sulphur",
       "description": "Image of sulphur crystal.",
-      "imageUrl": "https://images.unsplash.com/photo-1543384490-fc38bd91de41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx5ZWxsb3clMjBjcnlzdGFsfGVufDB8fHx8MTc2MjA3NzE4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1543384490-fc38bd91de41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx5ZWxsb3clMjBjcnlzdGFsfGVufDB8fHx8MTc2MjA3NzE4MHww&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "yellow crystal"
     },
     {
       "id": "disease-common-cold",
       "description": "Person sneezing into a tissue.",
-      "imageUrl": "https://images.unsplash.com/photo-1609561515902-49454a35de15?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBzbmVlemluZ3xlbnwwfHx8fDE3NjIwMTM4MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1609561515902-49454a35de15?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBzbmVlemluZ3xlbnwwfHx8fDE3NjIwMTM4MDB8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "person sneezing"
     },
     {
       "id": "disease-flu",
       "description": "Person in bed with a thermometer.",
-      "imageUrl": "https://images.unsplash.com/photo-1556750524-9087961bb5a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzaWNrJTIwYmVkfGVufDB8fHx8MTc2MjA3ODcxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1556750524-9087961bb5a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzaWNrJTIwYmVkfGVufDB8fHx8MTc2MjA3ODcxOXww&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "sick bed"
     },
     {
       "id": "disease-allergies",
       "description": "Field of flowers representing pollen allergies.",
-      "imageUrl": "https://images.unsplash.com/photo-1652390711804-52ee757bece1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cG9sbGVuJTIwZmxvd2Vyc3xlbnwwfHx8fDE3NjIwNzg3MTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1652390711804-52ee757bece1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cG9sbGVuJTIwZmxvd2Vyc3xlbnwwfHx8fDE3NjIwNzg3MTl8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "pollen flowers"
     },
     {
       "id": "disease-headache",
       "description": "Person holding their head in pain.",
-      "imageUrl": "https://images.unsplash.com/photo-1513447269-5b4e55e75bb8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZWFkYWNoZSUyMHBhaW58ZW58MHx8fHwxNzYyMDc4NzE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1513447269-5b4e55e75bb8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZWFkYWNoZSUyMHBhaW58ZW58MHx8fHwxNzYyMDc4NzE5fDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "headache pain"
     },
     {
       "id": "disease-eczema",
       "description": "Close-up of dry, irritated skin.",
-      "imageUrl": "https://images.unsplash.com/photo-1606501190025-f3ad6d3ea6ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkcnklMjBza2lufGVufDB8fHx8MTc2MjA3ODcxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1606501190025-f3ad6d3ea6ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkcnklMjBza2lufGVufDB8fHx8MTc2MjA3ODcxOXww&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "dry skin"
     },
     {
       "id": "disease-acne",
       "description": "Close-up of acne on a person's face.",
-      "imageUrl": "https://images.unsplash.com/photo-1730288951113-9cc087c14b83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhY25lJTIwc2tpbnxlbnwwfHx8fDE3NjIwNzg3MTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1730288951113-9cc087c14b83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhY25lJTIwc2tpbnxlbnwwfHx8fDE3NjIwNzg3MTl8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "acne skin"
     },
     {
       "id": "disease-asthma",
       "description": "Person using an asthma inhaler.",
-      "imageUrl": "https://images.unsplash.com/photo-1695820632917-dfdca968541?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhc3RobWElMjBpbmhhbGVyfGVufDB8fHx8MTc2MjA3ODcxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1695820632917-dfdca968541?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhc3RobWElMjBpbmhhbGVyfGVufDB8fHx8MTc2MjA3ODcxOXww&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "asthma inhaler"
     },
     {
       "id": "disease-arthritis",
       "description": "Close-up of hands showing joint inflammation.",
-      "imageUrl": "https://images.unsplash.com/photo-1687275164561-594d225e0249?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxqb2ludCUyMHBhaW58ZW58MHx8fHwxNzYyMDc4NzE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1687275164561-594d225e0249?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxqb2ludCUyMHBhaW58ZW58MHx8fHwxNzYyMDc4NzE5fDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "joint pain"
     },
     {
       "id": "disease-insomnia",
       "description": "Person lying awake in bed at night.",
-      "imageUrl": "https://images.unsplash.com/photo-1674562340980-7a5bbfa3cfb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhd2FrZSUyMG5pZ2h0fGVufDB8fHx8MTc2MjA3ODcxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1674562340980-7a5bbfa3cfb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhd2FrZSUyMG5pZ2h0fGVufDB8fHx8MTc2MjA3ODcxOXww&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "awake night"
     },
     {
       "id": "disease-digestion",
       "description": "Illustration of the digestive system.",
-      "imageUrl": "https://images.unsplash.com/photo-1715529134960-b49e99668dcc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkaWdlc3RpdmUlMjBzeXN0ZW18ZW58MHx8fHwxNzYyMDc4NzE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1715529134960-b49e99668dcc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkaWdlc3RpdmUlMjBzeXN0ZW18ZW58MHx8fHwxNzYyMDc4NzE5fDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "digestive system"
     }
   ]
