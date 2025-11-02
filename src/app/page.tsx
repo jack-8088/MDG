@@ -83,7 +83,7 @@ export default function HomePage() {
               src={servicesBgImage.imageUrl}
               alt={servicesBgImage.description}
               fill
-              className="object-cover blur-sm opacity-10"
+              className="object-cover object-center blur-sm opacity-10"
               data-ai-hint={servicesBgImage.imageHint}
             />
           )}
@@ -301,9 +301,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-    
-
-    
-
-    

@@ -8,9 +8,9 @@
     },
     {
       "id": "services-background",
-      "description": "A background image showing a mortar and pestle with herbs, suggesting natural remedies.",
-      "imageUrl": "https://images.unsplash.com/photo-1589922026518-724d8345c225?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxoZXJicyUyMG1vcnRhcnxlbnwwfHx8fDE3NjIxNDkwODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "herbs mortar"
+      "description": "A doctor listening to a patient's heartbeat with a stethoscope.",
+      "imageUrl": "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkb2N0b3J8ZW58MHx8fHwxNzYyMDg1MDIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor stethoscope"
     },
     {
       "id": "login-background",
