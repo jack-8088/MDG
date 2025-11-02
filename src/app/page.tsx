@@ -29,12 +29,10 @@ export default function HomePage() {
     <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
         <div className="container mx-auto flex h-16 items-center px-4 md:px-6">
-          <div className="flex items-center gap-2 mr-auto">
-            <Link href="/" className="flex items-center gap-2">
-              <Icons.logo className="h-8 w-8 text-primary" />
-              <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi-Speciality</span>
-            </Link>
-          </div>
+          <Link href="/" className="flex items-center gap-2 mr-auto">
+            <Icons.logo className="h-8 w-8 text-primary" />
+            <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi-Speciality</span>
+          </Link>
           <nav className="hidden items-center gap-4 text-sm font-medium md:flex lg:gap-6 mx-auto">
             <Link href="#services" className="hover:text-primary transition-colors">Services</Link>
             <Link href="#doctors" className="hover:text-primary transition-colors">Doctors</Link>
@@ -42,7 +40,7 @@ export default function HomePage() {
             <Link href="#book" className="hover:text-primary transition-colors">Book Now</Link>
             <Link href="#contact" className="hover:text-primary transition-colors">Contact</Link>
           </nav>
-          <div className="flex justify-end ml-auto">
+          <div className="flex items-center ml-auto">
             <Button asChild>
                 <Link href="/login">Login</Link>
             </Button>
@@ -293,5 +291,7 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
 
     
