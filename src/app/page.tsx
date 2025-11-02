@@ -6,8 +6,11 @@ import { doctors, services } from '@/lib/data';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Icons } from '@/components/icons';
+import placeholderData from '@/lib/placeholder-images.json';
+const { placeholderImages } = placeholderData;
 
 export default function HomePage() {
+  const heroImage = placeholderImages.find(p => p.id === 'home-hero');
   return (
     <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
@@ -28,14 +31,16 @@ export default function HomePage() {
 
       <main className="flex-1">
         <section className="relative h-[60vh] flex items-center justify-center text-center text-white">
-          <Image
-            src="https://picsum.photos/seed/hero/1920/1080"
-            alt="Welcoming clinic reception"
-            fill
-            className="object-cover -z-10"
-            data-ai-hint="clinic reception"
-            priority
-          />
+          {heroImage && 
+            <Image
+              src={heroImage.imageUrl}
+              alt={heroImage.description}
+              fill
+              className="object-cover -z-10"
+              data-ai-hint={heroImage.imageHint}
+              priority
+            />
+          }
           <div className="absolute inset-0 bg-black/50 -z-10" />
           <div className="container px-4 md:px-6">
             <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter">
@@ -87,7 +92,7 @@ export default function HomePage() {
                 Our team of experienced and compassionate practitioners is here to guide you on your path to wellness.
               </p>
             </div>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2">
               {doctors.map((doctor) => (
                 <Card key={doctor.id} className="overflow-hidden text-center">
                   <div className="bg-secondary h-32" />

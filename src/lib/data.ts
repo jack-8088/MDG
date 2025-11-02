@@ -22,8 +22,8 @@ export const appointments: Appointment[] = [
   },
   {
     id: '2',
-    practitioner: 'Dr. Marcus Thorne',
-    specialty: 'Acupuncture',
+    practitioner: 'Dr. Deepesh Gautam Gholap',
+    specialty: 'Homeopathy',
     date: '2024-08-22',
     time: '02:30 PM',
     status: 'Upcoming',
@@ -164,16 +164,9 @@ export const doctors: Doctor[] = [
   },
   {
     id: 'doc2',
-    name: 'Dr. Marcus Thorne',
-    specialty: 'Acupuncture & Herbal Medicine',
-    bio: 'Dr. Thorne integrates traditional Chinese medicine with modern techniques for holistic healing.',
+    name: 'Dr. Deepesh Gautam Gholap',
+    specialty: 'MD(Hom), PGDN, HYPNOSIS, Psychology Counseling',
+    bio: 'Dr. Gholap integrates traditional homeopathy with modern techniques for holistic healing.',
     avatarUrl: placeholderImages.find(img => img.id === 'doctor-avatar-2')?.imageUrl || '',
-  },
-  {
-    id: 'doc3',
-    name: 'Dr. Anya Sharma',
-    specialty: 'Naturopathic Nutrition',
-    bio: 'Dr. Sharma specializes in creating personalized nutrition plans to address underlying health issues.',
-    avatarUrl: placeholderImages.find(img => img.id === 'doctor-avatar-3')?.imageUrl || '',
   },
 ];
