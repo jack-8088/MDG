@@ -25,7 +25,7 @@ export default function HomePage() {
             <Link href="#doctors" className="text-sm font-medium hover:text-primary transition-colors">Doctors</Link>
           </nav>
           <Button asChild>
-            <Link href="/login">Book Your Appointment</Link>
+            <Link href="/login">Login</Link>
           </Button>
         </div>
       </header>
