@@ -146,17 +146,17 @@ export default function HomePage() {
           </div>
         </section>
         
-        <section id="diseases" className="py-12 md:py-24 bg-background">
+        <section id="diseases" className="py-12 md:py-24 bg-blue-900 text-white">
           <div className="container mx-auto px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Common Conditions We Address</h2>
-              <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
+              <p className="text-white/80 mt-2 max-w-xl mx-auto">
                 Homeopathy can provide relief for a wide range of acute and chronic conditions.
               </p>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 max-w-6xl mx-auto">
               {commonDiseases.map((disease) => (
-                <Card key={disease.id} className="overflow-hidden hover:shadow-lg transition-shadow">
+                <Card key={disease.id} className="overflow-hidden hover:shadow-lg transition-shadow bg-blue-800/50 border-blue-700">
                   {disease.imageUrl && (
                     <div className="aspect-video relative">
                        <Image
@@ -169,10 +169,10 @@ export default function HomePage() {
                     </div>
                   )}
                   <CardHeader>
-                    <CardTitle className="font-headline text-base">{disease.name}</CardTitle>
+                    <CardTitle className="font-headline text-base text-white">{disease.name}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <CardDescription className="text-xs">{disease.symptoms}</CardDescription>
+                    <CardDescription className="text-xs text-white/70">{disease.symptoms}</CardDescription>
                   </CardContent>
                 </Card>
               ))}
@@ -278,7 +278,7 @@ export default function HomePage() {
               </div>
               <div className="rounded-lg overflow-hidden aspect-video">
                 <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.83541780518!2d72.82786981490108!3d19.07094098709056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c911145f32b7%3A0x15a7824855845239!2sLandmark%20District%20sport%20club!5e0!3m2!1sen!2sin!4v1628085185934!5m2!1sen!2sin"
+                    src="https://www.google.com/maps/embed?pb=!1m18!m12!1m3!1d3770.83541780518!2d72.82786981490108!3d19.07094098709056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c911145f32b7%3A0x15a7824855845239!2sLandmark%20District%20sport%20club!5e0!3m2!1sen!2sin!4v1628085185934!5m2!1sen!2sin"
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
