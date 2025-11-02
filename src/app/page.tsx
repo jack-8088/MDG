@@ -28,14 +28,14 @@ export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
+        <div className="container mx-auto flex h-16 items-center px-4 md:px-6">
           <div className="flex items-center gap-2 mr-auto">
             <Link href="/" className="flex items-center gap-2">
               <Icons.logo className="h-8 w-8 text-primary" />
               <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi-Speciality</span>
             </Link>
           </div>
-          <nav className="hidden items-center gap-4 text-sm font-medium md:flex lg:gap-6">
+          <nav className="hidden items-center gap-4 text-sm font-medium md:flex lg:gap-6 mx-auto">
             <Link href="#services" className="hover:text-primary transition-colors">Services</Link>
             <Link href="#doctors" className="hover:text-primary transition-colors">Doctors</Link>
             <Link href="#diseases" className="hover:text-primary transition-colors">Common Diseases</Link>
@@ -86,7 +86,7 @@ export default function HomePage() {
                 Comprehensive care tailored to your individual needs, from diagnosis to recovery.
               </p>
             </div>
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 max-w-5xl mx-auto">
               {services.map((service) => (
                 <Card key={service.title} className="text-center">
                   <CardHeader>
@@ -146,7 +146,7 @@ export default function HomePage() {
                 Homeopathy can provide relief for a wide range of acute and chronic conditions.
               </p>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 max-w-6xl mx-auto">
               {commonDiseases.map((disease) => (
                 <Card key={disease.id} className="overflow-hidden hover:shadow-lg transition-shadow">
                   {disease.imageUrl && (
@@ -293,3 +293,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
