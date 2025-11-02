@@ -13,12 +13,12 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
-import { appointments, patient, wellnessData } from '@/lib/data';
+import { appointments, patient } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
-import { HeartPulse, MessageSquare, TestTube2 } from 'lucide-react';
+import { MessageSquare, TestTube2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { WellnessChart } from './components/wellness-chart';
 
 export default function DashboardPage() {
   const upcomingAppointments = appointments.filter(
@@ -104,35 +104,7 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      <Card className="lg:col-span-3">
-        <CardHeader>
-          <CardTitle>Wellness Score</CardTitle>
-          <CardDescription>
-            Your wellness score over the last 6 months.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="pl-2">
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={wellnessData}>
-              <XAxis
-                dataKey="month"
-                stroke="#888888"
-                fontSize={12}
-                tickLine={false}
-                axisLine={false}
-              />
-              <YAxis
-                stroke="#888888"
-                fontSize={12}
-                tickLine={false}
-                axisLine={false}
-                tickFormatter={(value) => `${value}`}
-              />
-              <Bar dataKey="score" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </CardContent>
-      </Card>
+      <WellnessChart />
 
     </div>
   );
