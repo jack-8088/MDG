@@ -30,11 +30,11 @@ export default function HomePage() {
     <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
         <div className="container mx-auto flex h-16 items-center px-4 md:px-6">
-          <Link href="/" className="flex items-center gap-2 mr-6">
+          <Link href="/" className="flex items-center gap-2 mr-auto">
             <Icons.logo className="h-8 w-8 text-primary" />
             <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi-Speciality</span>
           </Link>
-          <nav className="hidden items-center gap-4 text-sm font-medium md:flex lg:gap-6 mx-auto">
+          <nav className="hidden items-center gap-4 text-sm font-medium md:flex lg:gap-6">
             <Link href="#services" className="hover:text-primary transition-colors">Services</Link>
             <Link href="#doctors" className="hover:text-primary transition-colors">Doctors</Link>
             <Link href="#diseases" className="hover:text-primary transition-colors">Common Diseases</Link>
@@ -83,7 +83,7 @@ export default function HomePage() {
               src={servicesBgImage.imageUrl}
               alt={servicesBgImage.description}
               fill
-              className="object-cover object-center opacity-10"
+              className="object-cover object-center opacity-20"
               data-ai-hint={servicesBgImage.imageHint}
             />
           )}
@@ -116,14 +116,14 @@ export default function HomePage() {
         </section>
 
         <section id="doctors" className="py-12 md:py-24 bg-secondary">
-          <div className="container mx-auto px-4 md:px-6">
+          <div className="container mx-auto px-4 md:px-6 flex flex-col items-center">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Meet Our Doctors</h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
                 Our team of experienced and compassionate practitioners is here to guide you on your path to wellness.
               </p>
             </div>
-            <div className="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
+            <div className="grid gap-8 md:grid-cols-2 max-w-4xl w-full">
               {doctors.map((doctor) => (
                 <Card key={doctor.id} className="overflow-hidden text-center">
                   <div className="bg-primary/20 h-32" />
@@ -156,7 +156,7 @@ export default function HomePage() {
             </div>
             <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 max-w-6xl mx-auto">
               {commonDiseases.map((disease) => (
-                <Card key={disease.id} className="overflow-hidden hover:shadow-lg transition-shadow bg-blue-800/50 border-blue-700">
+                <Card key={disease.id} className="overflow-hidden hover:shadow-lg transition-shadow bg-blue-200 text-black border-blue-300">
                   {disease.imageUrl && (
                     <div className="aspect-video relative">
                        <Image
@@ -169,10 +169,10 @@ export default function HomePage() {
                     </div>
                   )}
                   <CardHeader>
-                    <CardTitle className="font-headline text-base text-white">{disease.name}</CardTitle>
+                    <CardTitle className="font-headline text-base">{disease.name}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <CardDescription className="text-xs text-white/70">{disease.symptoms}</CardDescription>
+                    <CardDescription className="text-xs text-black/70">{disease.symptoms}</CardDescription>
                   </CardContent>
                 </Card>
               ))}
@@ -305,5 +305,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-    
