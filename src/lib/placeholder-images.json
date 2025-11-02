@@ -1,3 +1,70 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "login-background",
+      "description": "Abstract blue and purple background representing technology and health.",
+      "imageUrl": "https://images.unsplash.com/photo-1597773150796-e5c14ebecbf5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGJsdWV8ZW58MHx8fHwxNzYxOTY5NTg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract blue"
+    },
+    {
+      "id": "patient-avatar-1",
+      "description": "Avatar for patient Jane Doe.",
+      "imageUrl": "https://images.unsplash.com/photo-1557053908-4793c484d06f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MjAzMDE4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "practitioner-avatar",
+      "description": "Avatar for a medical practitioner.",
+      "imageUrl": "https://images.unsplash.com/photo-1594824476967-48c8b964273f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkb2N0b3IlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE5ODM0MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "telehealth-main",
+      "description": "Main video feed for telehealth consultation.",
+      "imageUrl": "https://images.unsplash.com/photo-1748346918817-0b1b6b2f9bab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjBvZmZpY2V8ZW58MHx8fHwxNzYxOTc4MjcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional office"
+    },
+    {
+      "id": "telehealth-secondary",
+      "description": "Secondary video feed for telehealth consultation.",
+      "imageUrl": "https://images.unsplash.com/photo-1718948019712-08273930db0c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjBob21lfGVufDB8fHx8MTc2MjA3NzE4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person home"
+    },
+    {
+      "id": "remedy-aconite",
+      "description": "Image of Aconite flower.",
+      "imageUrl": "https://images.unsplash.com/photo-1590409110658-63c832ff80fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb25rc2hvb2QlMjBmbG93ZXJ8ZW58MHx8fHwxNzYyMDc3MTgwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "monkshood flower"
+    },
+    {
+      "id": "remedy-belladonna",
+      "description": "Image of Belladonna plant.",
+      "imageUrl": "https://images.unsplash.com/photo-1565151962902-97043eae14ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkZWFkbHklMjBuaWdodHNoYWRlfGVufDB8fHx8MTc2MjA3NzE4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "deadly nightshade"
+    },
+    {
+      "id": "remedy-chamomilla",
+      "description": "Image of Chamomile flowers.",
+      "imageUrl": "https://images.unsplash.com/photo-1631037958943-f6c220c4703a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2hhbW9taWxlJTIwZmxvd2Vyc3xlbnwwfHx8fDE3NjIwMTgxMjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chamomile flowers"
+    },
+    {
+      "id": "remedy-pulsatilla",
+      "description": "Image of Pulsatilla flower.",
+      "imageUrl": "https://images.unsplash.com/photo-1690877468038-2a3c4e0f387f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwYXNxdWUlMjBmbG93ZXJ8ZW58MHx8fHwxNzYyMDc3MTgwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pasque flower"
+    },
+    {
+      "id": "remedy-nux-vomica",
+      "description": "Image of Nux Vomica seeds.",
+      "imageUrl": "https://images.unsplash.com/photo-1749682050853-383eb4355379?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHJ5Y2huaW5lJTIwdHJlZXxlbnwwfHx8fDE3NjIwNzcxODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "strychnine tree"
+    },
+    {
+      "id": "remedy-sulphur",
+      "description": "Image of sulphur crystal.",
+      "imageUrl": "https://images.unsplash.com/photo-1543384490-fc38bd91de41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx5ZWxsb3clMjBjcnlzdGFsfGVufDB8fHx8MTc2MjA3NzE4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "yellow crystal"
+    }
+  ]
 }
