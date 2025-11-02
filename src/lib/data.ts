@@ -1,4 +1,4 @@
-import type { Patient, Appointment, Remedy, CaseHistoryEntry, Doctor, Service } from './types';
+import type { Patient, Appointment, Remedy, CaseHistoryEntry, Doctor, Service, CommonDisease } from './types';
 import placeholderData from './placeholder-images.json';
 const { placeholderImages } = placeholderData;
 
@@ -168,5 +168,78 @@ export const doctors: Doctor[] = [
     specialty: 'MD(Hom), PGDN, HYPNOSIS, Psychology Counseling',
     bio: 'Dr. Gholap integrates traditional homeopathy with modern techniques for holistic healing.',
     avatarUrl: placeholderImages.find(img => img.id === 'doctor-avatar-2')?.imageUrl || '',
+  },
+];
+
+export const commonDiseases: CommonDisease[] = [
+  {
+    id: 'dis1',
+    name: 'Common Cold',
+    symptoms: 'Runny nose, sneezing, sore throat, cough.',
+    imageUrl: placeholderImages.find(img => img.id === 'disease-common-cold')?.imageUrl || '',
+    imageHint: placeholderImages.find(img => img.id === 'disease-common-cold')?.imageHint || '',
+  },
+  {
+    id: 'dis2',
+    name: 'Influenza (Flu)',
+    symptoms: 'Fever, chills, muscle aches, fatigue, cough.',
+    imageUrl: placeholderImages.find(img => img.id === 'disease-flu')?.imageUrl || '',
+    imageHint: placeholderImages.find(img => img.id === 'disease-flu')?.imageHint || '',
+  },
+  {
+    id: 'dis3',
+    name: 'Allergies',
+    symptoms: 'Itchy eyes, sneezing, runny nose, rash.',
+    imageUrl: placeholderImages.find(img => img.id === 'disease-allergies')?.imageUrl || '',
+    imageHint: placeholderImages.find(img => img.id === 'disease-allergies')?.imageHint || '',
+  },
+  {
+    id: 'dis4',
+    name: 'Headache',
+    symptoms: 'Throbbing or constant pain in the head.',
+    imageUrl: placeholderImages.find(img => img.id === 'disease-headache')?.imageUrl || '',
+    imageHint: placeholderImages.find(img => img.id === 'disease-headache')?.imageHint || '',
+  },
+  {
+    id: 'dis5',
+    name: 'Eczema',
+    symptoms: 'Dry, itchy, inflamed skin.',
+    imageUrl: placeholderImages.find(img => img.id === 'disease-eczema')?.imageUrl || '',
+    imageHint: placeholderImages.find(img => img.id === 'disease-eczema')?.imageHint || '',
+  },
+    {
+    id: 'dis6',
+    name: 'Acne',
+    symptoms: 'Pimples, blackheads, and cysts on the skin.',
+    imageUrl: placeholderImages.find(img => img.id === 'disease-acne')?.imageUrl || '',
+    imageHint: placeholderImages.find(img => img.id === 'disease-acne')?.imageHint || '',
+  },
+  {
+    id: 'dis7',
+    name: 'Asthma',
+    symptoms: 'Wheezing, shortness of breath, chest tightness.',
+    imageUrl: placeholderImages.find(img => img.id === 'disease-asthma')?.imageUrl || '',
+    imageHint: placeholderImages.find(img => img.id === 'disease-asthma')?.imageHint || '',
+  },
+  {
+    id: 'dis8',
+    name: 'Arthritis',
+    symptoms: 'Joint pain, stiffness, and swelling.',
+    imageUrl: placeholderImages.find(img => img.id === 'disease-arthritis')?.imageUrl || '',
+    imageHint: placeholderImages.find(img => img.id === 'disease-arthritis')?.imageHint || '',
+  },
+  {
+    id: 'dis9',
+    name: 'Insomnia',
+    symptoms: 'Difficulty falling or staying asleep.',
+    imageUrl: placeholderImages.find(img => img.id === 'disease-insomnia')?.imageUrl || '',
+    imageHint: placeholderImages.find(img => img.id === 'disease-insomnia')?.imageHint || '',
+  },
+  {
+    id: 'dis10',
+    name: 'Digestive Issues',
+    symptoms: 'Bloating, gas, indigestion, or heartburn.',
+    imageUrl: placeholderImages.find(img => img.id === 'disease-digestion')?.imageUrl || '',
+    imageHint: placeholderImages.find(img => img.id === 'disease-digestion')?.imageHint || '',
   },
 ];

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Stethoscope, Pill, HeartPulse, Microscope } from 'lucide-react';
-import { doctors, services } from '@/lib/data';
+import { doctors, services, commonDiseases } from '@/lib/data';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Icons } from '@/components/icons';
@@ -21,6 +21,7 @@ export default function HomePage() {
           </Link>
           <nav className="hidden items-center gap-6 md:flex">
             <Link href="#services" className="text-sm font-medium hover:text-primary transition-colors">Services</Link>
+            <Link href="#diseases" className="text-sm font-medium hover:text-primary transition-colors">Common Diseases</Link>
             <Link href="#doctors" className="text-sm font-medium hover:text-primary transition-colors">Doctors</Link>
           </nav>
           <Button asChild>
@@ -83,8 +84,42 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+        
+        <section id="diseases" className="py-12 md:py-24">
+          <div className="container px-4 md:px-6">
+            <div className="text-center mb-12">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">Common Conditions We Address</h2>
+              <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
+                Homeopathy can provide relief for a wide range of acute and chronic conditions.
+              </p>
+            </div>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              {commonDiseases.map((disease) => (
+                <Card key={disease.id} className="overflow-hidden hover:shadow-lg transition-shadow">
+                  {disease.imageUrl && (
+                    <div className="aspect-video relative">
+                       <Image
+                          src={disease.imageUrl}
+                          alt={disease.name}
+                          fill
+                          className="object-cover"
+                          data-ai-hint={disease.imageHint}
+                      />
+                    </div>
+                  )}
+                  <CardHeader>
+                    <CardTitle className="font-headline text-base">{disease.name}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <CardDescription className="text-xs">{disease.symptoms}</CardDescription>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <section id="doctors" className="py-12 md:py-24">
+        <section id="doctors" className="py-12 md:py-24 bg-secondary">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Meet Our Doctors</h2>
@@ -92,10 +127,10 @@ export default function HomePage() {
                 Our team of experienced and compassionate practitioners is here to guide you on your path to wellness.
               </p>
             </div>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2">
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2 max-w-4xl mx-auto">
               {doctors.map((doctor) => (
                 <Card key={doctor.id} className="overflow-hidden text-center">
-                  <div className="bg-secondary h-32" />
+                  <div className="bg-primary/20 h-32" />
                   <div className="flex justify-center -mt-16">
                     <Avatar className="h-32 w-32 border-4 border-background">
                        <AvatarImage src={doctor.avatarUrl} alt={doctor.name} />
@@ -116,7 +151,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="bg-secondary border-t">
+      <footer className="bg-background border-t">
         <div className="container mx-auto py-6 px-4 md:px-6 text-center text-muted-foreground text-sm">
           <p>&copy; {new Date().getFullYear()} M.D.G Multi-Speciality. All rights reserved.</p>
         </div>

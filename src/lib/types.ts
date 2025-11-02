@@ -44,3 +44,11 @@ export type Doctor = {
   bio: string;
   avatarUrl: string;
 };
+
+export type CommonDisease = {
+  id: string;
+  name: string;
+  symptoms: string;
+  imageUrl: string;
+  imageHint: string;
+};
