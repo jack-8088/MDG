@@ -263,7 +263,7 @@ export default function HomePage() {
               </div>
               <div className="rounded-lg overflow-hidden aspect-video">
                 <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.83541780518!2d72.82786981490108!3d19.07094098709056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c911145f32b7%3A0x15a7824855845239!2sONGC%20Colony%2C%20Bandra%20West!5e0!3m2!1sen!2sin!4v1628085185934!5m2!1sen!2sin"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.83541780518!2d72.82786981490108!3d19.07094098709056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c911145f32b7%3A0x15a7824855845239!2sLandmark%20District%20sport%20club!5e0!3m2!1sen!2sin!4v1628085185934!5m2!1sen!2sin"
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
@@ -286,9 +286,5 @@ export default function HomePage() {
     </div>
   );
 }
-
-    
-
-    
 
     
