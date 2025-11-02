@@ -33,12 +33,12 @@ export default function HomePage() {
             <Icons.logo className="h-8 w-8 text-primary" />
             <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi-Speciality</span>
           </Link>
-          <nav className="hidden items-center gap-6 md:flex">
-            <Link href="#services" className="text-sm font-medium hover:text-primary transition-colors">Services</Link>
-            <Link href="#doctors" className="text-sm font-medium hover:text-primary transition-colors">Doctors</Link>
-            <Link href="#diseases" className="text-sm font-medium hover:text-primary transition-colors">Common Diseases</Link>
-            <Link href="#book" className="text-sm font-medium hover:text-primary transition-colors">Book Now</Link>
-            <Link href="#contact" className="text-sm font-medium hover:text-primary transition-colors">Contact</Link>
+          <nav className="hidden items-center gap-4 text-sm font-medium md:flex lg:gap-6">
+            <Link href="#services" className="hover:text-primary transition-colors">Services</Link>
+            <Link href="#doctors" className="hover:text-primary transition-colors">Doctors</Link>
+            <Link href="#diseases" className="hover:text-primary transition-colors">Common Diseases</Link>
+            <Link href="#book" className="hover:text-primary transition-colors">Book Now</Link>
+            <Link href="#contact" className="hover:text-primary transition-colors">Contact</Link>
           </nav>
           <Button asChild>
             <Link href="/login">Login</Link>
@@ -289,5 +289,7 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
 
     
