@@ -31,7 +31,7 @@ export default function HomePage() {
         <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
           <Link href="/" className="flex items-center gap-2">
             <Icons.logo className="h-8 w-8 text-primary" />
-            <span className="font-headline text-xl font-bold">M.D.G Multi-Speciality</span>
+            <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi-Speciality</span>
           </Link>
           <nav className="hidden items-center gap-6 md:flex">
             <Link href="#services" className="text-sm font-medium hover:text-primary transition-colors">Services</Link>
@@ -68,7 +68,7 @@ export default function HomePage() {
             </p>
           </div>
            <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 z-20">
-             <Button asChild className="h-16 px-12 text-lg font-bold rounded-full shadow-lg transition-transform duration-300 ease-in-out hover:scale-105">
+             <Button asChild size="lg" className="h-16 px-12 text-lg font-bold rounded-full shadow-lg transition-transform duration-300 ease-in-out hover:scale-105">
                <Link href="#book">Book Your Appointment</Link>
              </Button>
            </div>
@@ -103,7 +103,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="doctors" className="py-12 md:py-24 bg-background">
+        <section id="doctors" className="py-12 md:py-24 bg-secondary">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Meet Our Doctors</h2>
@@ -134,7 +134,7 @@ export default function HomePage() {
           </div>
         </section>
         
-        <section id="diseases" className="py-12 md:py-24 bg-secondary">
+        <section id="diseases" className="py-12 md:py-24 bg-background">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Common Conditions We Address</h2>
