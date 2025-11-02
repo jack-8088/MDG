@@ -1,16 +1,30 @@
+
+'use client';
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Stethoscope, Pill, HeartPulse, Microscope } from 'lucide-react';
+import { Stethoscope, Pill, HeartPulse, Microscope, Calendar as CalendarIcon } from 'lucide-react';
 import { doctors, services, commonDiseases } from '@/lib/data';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Icons } from '@/components/icons';
 import placeholderData from '@/lib/placeholder-images.json';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { Textarea } from '@/components/ui/textarea';
+import { useState } from 'react';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
+
 const { placeholderImages } = placeholderData;
 
 export default function HomePage() {
   const heroImage = placeholderImages.find(p => p.id === 'home-hero');
+  const [date, setDate] = useState<Date>();
+
   return (
     <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
@@ -23,6 +37,7 @@ export default function HomePage() {
             <Link href="#services" className="text-sm font-medium hover:text-primary transition-colors">Services</Link>
             <Link href="#diseases" className="text-sm font-medium hover:text-primary transition-colors">Common Diseases</Link>
             <Link href="#doctors" className="text-sm font-medium hover:text-primary transition-colors">Doctors</Link>
+            <Link href="#book" className="text-sm font-medium hover:text-primary transition-colors">Book Now</Link>
           </nav>
           <Button asChild>
             <Link href="/login">Login</Link>
@@ -149,6 +164,64 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <section id="book" className="py-12 md:py-24 bg-background">
+          <div className="container px-4 md:px-6">
+            <div className="text-center mb-12">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">Book an Appointment</h2>
+              <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
+                Take the first step towards better health. Fill out the form below to request an appointment.
+              </p>
+            </div>
+            <Card className="max-w-2xl mx-auto shadow-2xl bg-card">
+                <CardContent className="pt-6">
+                    <form className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="name">Full Name</Label>
+                            <Input id="name" placeholder="John Doe" />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="email">Email</Label>
+                            <Input id="email" type="email" placeholder="john@example.com" />
+                        </div>
+                        <div className="space-y-2 md:col-span-2">
+                            <Label htmlFor="date">Preferred Date</Label>
+                            <Popover>
+                                <PopoverTrigger asChild>
+                                <Button
+                                    variant={"outline"}
+                                    className={cn(
+                                    "w-full justify-start text-left font-normal",
+                                    !date && "text-muted-foreground"
+                                    )}
+                                >
+                                    <CalendarIcon className="mr-2 h-4 w-4" />
+                                    {date ? format(date, "PPP") : <span>Pick a date</span>}
+                                </Button>
+                                </PopoverTrigger>
+                                <PopoverContent className="w-auto p-0">
+                                <Calendar
+                                    mode="single"
+                                    selected={date}
+                                    onSelect={setDate}
+                                    initialFocus
+                                />
+                                </PopoverContent>
+                            </Popover>
+                        </div>
+                        <div className="space-y-2 md:col-span-2">
+                             <Label htmlFor="message">Reason for Appointment</Label>
+                             <Textarea id="message" placeholder="Briefly describe your symptoms or health concerns..." />
+                        </div>
+                         <div className="md:col-span-2 text-right">
+                             <Button type="submit" size="lg">Request Appointment</Button>
+                         </div>
+                    </form>
+                </CardContent>
+            </Card>
+          </div>
+        </section>
+
       </main>
 
       <footer className="bg-background border-t">

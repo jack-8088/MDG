@@ -1,4 +1,5 @@
 import type { SVGProps } from "react";
+import { Calendar } from "lucide-react";
 
 export const Icons = {
   logo: (props: SVGProps<SVGSVGElement>) => (
@@ -17,4 +18,5 @@ export const Icons = {
       />
     </svg>
   ),
+  calendar: Calendar,
 };
