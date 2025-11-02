@@ -29,7 +29,7 @@ export default function HomePage() {
     <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
         <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 mr-auto">
             <Link href="/" className="flex items-center gap-2">
               <Icons.logo className="h-8 w-8 text-primary" />
               <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi-Speciality</span>
@@ -42,7 +42,7 @@ export default function HomePage() {
             <Link href="#book" className="hover:text-primary transition-colors">Book Now</Link>
             <Link href="#contact" className="hover:text-primary transition-colors">Contact</Link>
           </nav>
-          <div className="flex justify-end">
+          <div className="flex justify-end ml-auto">
             <Button asChild>
                 <Link href="/login">Login</Link>
             </Button>
@@ -78,7 +78,7 @@ export default function HomePage() {
            </div>
         </section>
 
-        <section id="services" className="py-12 md:py-24 bg-background">
+        <section id="services" className="py-12 md:py-24 bg-secondary">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Services</h2>
@@ -107,7 +107,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="doctors" className="py-12 md:py-24 bg-secondary">
+        <section id="doctors" className="py-12 md:py-24 bg-background">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Meet Our Doctors</h2>
@@ -138,7 +138,7 @@ export default function HomePage() {
           </div>
         </section>
         
-        <section id="diseases" className="py-12 md:py-24 bg-background">
+        <section id="diseases" className="py-12 md:py-24 bg-secondary">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Common Conditions We Address</h2>
@@ -172,7 +172,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="book" className="py-12 md:py-24 bg-blue-500/10">
+        <section id="book" className="py-12 md:py-24 bg-primary/10">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Book an Appointment</h2>
@@ -237,7 +237,7 @@ export default function HomePage() {
                 We're here to help. Reach out to us or visit our clinic.
               </p>
             </div>
-            <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div className="grid md:grid-cols-2 gap-8 items-center max-w-5xl mx-auto">
               <div>
                 <Card>
                   <CardHeader>
