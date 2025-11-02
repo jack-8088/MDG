@@ -99,8 +99,39 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <section id="doctors" className="py-12 md:py-24 bg-background">
+          <div className="container px-4 md:px-6">
+            <div className="text-center mb-12">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">Meet Our Doctors</h2>
+              <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
+                Our team of experienced and compassionate practitioners is here to guide you on your path to wellness.
+              </p>
+            </div>
+            <div className="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
+              {doctors.map((doctor) => (
+                <Card key={doctor.id} className="overflow-hidden text-center">
+                  <div className="bg-primary/20 h-32" />
+                  <div className="flex justify-center -mt-16">
+                    <Avatar className="h-32 w-32 border-4 border-background">
+                       <AvatarImage src={doctor.avatarUrl} alt={doctor.name} />
+                       <AvatarFallback>{doctor.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                  </div>
+                  <CardHeader>
+                    <CardTitle className="font-headline">{doctor.name}</CardTitle>
+                    <CardDescription>{doctor.specialty}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground px-4">"{doctor.bio}"</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
         
-        <section id="diseases" className="py-12 md:py-24">
+        <section id="diseases" className="py-12 md:py-24 bg-secondary">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Common Conditions We Address</h2>
@@ -134,38 +165,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="doctors" className="py-12 md:py-24 bg-secondary">
-          <div className="container px-4 md:px-6">
-            <div className="text-center mb-12">
-              <h2 className="font-headline text-3xl md:text-4xl font-bold">Meet Our Doctors</h2>
-              <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
-                Our team of experienced and compassionate practitioners is here to guide you on your path to wellness.
-              </p>
-            </div>
-            <div className="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
-              {doctors.map((doctor) => (
-                <Card key={doctor.id} className="overflow-hidden text-center">
-                  <div className="bg-primary/20 h-32" />
-                  <div className="flex justify-center -mt-16">
-                    <Avatar className="h-32 w-32 border-4 border-background">
-                       <AvatarImage src={doctor.avatarUrl} alt={doctor.name} />
-                       <AvatarFallback>{doctor.name.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                  </div>
-                  <CardHeader>
-                    <CardTitle className="font-headline">{doctor.name}</CardTitle>
-                    <CardDescription>{doctor.specialty}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground px-4">"{doctor.bio}"</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="book" className="py-12 md:py-24 bg-blue-900/10">
+        <section id="book" className="py-12 md:py-24 bg-blue-500/10">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Book an Appointment</h2>
@@ -286,6 +286,8 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
 
     
 
