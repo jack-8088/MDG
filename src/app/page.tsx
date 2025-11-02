@@ -35,9 +35,10 @@ export default function HomePage() {
           </Link>
           <nav className="hidden items-center gap-6 md:flex">
             <Link href="#services" className="text-sm font-medium hover:text-primary transition-colors">Services</Link>
-            <Link href="#diseases" className="text-sm font-medium hover:text-primary transition-colors">Common Diseases</Link>
             <Link href="#doctors" className="text-sm font-medium hover:text-primary transition-colors">Doctors</Link>
+            <Link href="#diseases" className="text-sm font-medium hover:text-primary transition-colors">Common Diseases</Link>
             <Link href="#book" className="text-sm font-medium hover:text-primary transition-colors">Book Now</Link>
+            <Link href="#contact" className="text-sm font-medium hover:text-primary transition-colors">Contact</Link>
           </nav>
           <Button asChild>
             <Link href="/login">Login</Link>
@@ -52,23 +53,25 @@ export default function HomePage() {
               src={heroImage.imageUrl}
               alt={heroImage.description}
               fill
-              className="object-cover -z-10"
+              className="object-cover"
               data-ai-hint={heroImage.imageHint}
               priority
             />
           }
-          <div className="absolute inset-0 bg-black/50 -z-10" />
-          <div className="container px-4 md:px-6">
+          <div className="absolute inset-0 bg-black/50" />
+          <div className="relative container px-4 md:px-6 z-10">
             <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter">
               Holistic Health, Modern Care
             </h1>
             <p className="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-white/90">
               Discover a new standard in multi-speciality healthcare. Our expert team is dedicated to your well-being, offering personalized and comprehensive treatment plans.
             </p>
-            <Button asChild size="lg" className="mt-8 transition-transform duration-300 ease-in-out hover:scale-105">
-              <Link href="#book">Book Your Appointment</Link>
-            </Button>
           </div>
+           <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 z-20">
+             <Button asChild className="h-16 px-12 text-lg font-bold rounded-full shadow-lg transition-transform duration-300 ease-in-out hover:scale-105">
+               <Link href="#book">Book Your Appointment</Link>
+             </Button>
+           </div>
         </section>
 
         <section id="services" className="py-12 md:py-24 bg-secondary">
@@ -286,11 +289,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-    
-
-    
-
-    
-
-    
