@@ -3,7 +3,7 @@
     {
       "id": "home-hero",
       "description": "Bottles of homeopathic remedies on a wooden surface with herbs.",
-      "imageUrl": "https://images.unsplash.com/photo-1620588274472-c5139519955e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxob21lb3BhdGh5fGVufDB8fHx8MTc2MjA4NTQ5NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1512867957657-38dbae50a35b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxob21lb3BhdGh5fGVufDB8fHx8MTc2MjA3OTA2MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "homeopathy herbs"
     },
     {
@@ -129,7 +129,7 @@
     {
       "id": "disease-asthma",
       "description": "Person using an asthma inhaler.",
-      "imageUrl": "https://images.unsplash.com/photo-1695820632917-df7dca968541?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhc3RobWElMjBpbmhhbGVyfGVufDB8fHx8MTc2MjA3ODcxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1695820632917-dfdca968541?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhc3RobWElMjBpbmhhbGVyfGVufDB8fHx8MTc2MjA3ODcxOXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "asthma inhaler"
     },
     {
