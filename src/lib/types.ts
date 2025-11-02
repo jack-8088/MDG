@@ -30,3 +30,17 @@ export type CaseHistoryEntry = {
   date: string;
   content: string;
 };
+
+export type Service = {
+  title: string;
+  description: string;
+  icon: 'Stethoscope' | 'Pill' | 'HeartPulse' | 'Microscope';
+};
+
+export type Doctor = {
+  id: string;
+  name: string;
+  specialty: string;
+  bio: string;
+  avatarUrl: string;
+};

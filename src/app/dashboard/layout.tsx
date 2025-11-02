@@ -26,7 +26,7 @@ export default function DashboardLayout({
               <Icons.logo className="h-8 w-8 text-primary" />
             </Link>
             <span className="font-headline text-lg font-semibold">
-              HomeoCare Hub
+              M.D.G Multi-Speciality
             </span>
           </div>
         </SidebarHeader>

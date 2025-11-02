@@ -19,6 +19,24 @@
       "imageHint": "doctor portrait"
     },
     {
+      "id": "doctor-avatar-1",
+      "description": "Avatar for Dr. Evelyn Reed",
+      "imageUrl": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMGRvY3RvcnxlbnwwfHx8fDE3NjIwMTMyMTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman doctor"
+    },
+    {
+      "id": "doctor-avatar-2",
+      "description": "Avatar for Dr. Marcus Thorne",
+      "imageUrl": "https://images.unsplash.com/photo-1723847821662-1e6ecc4d4df3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYW4lMjBkb2N0b3J8ZW58MHx8fHwxNzYyMDEzMjA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man doctor"
+    },
+    {
+      "id": "doctor-avatar-3",
+      "description": "Avatar for Dr. Anya Sharma",
+      "imageUrl": "https://images.unsplash.com/photo-1752317591547-745de02a572e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMGRvY3RvciUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MjA3Nzk3M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman doctor portrait"
+    },
+    {
       "id": "telehealth-main",
       "description": "Main video feed for telehealth consultation.",
       "imageUrl": "https://images.unsplash.com/photo-1748346918817-0b1b6b2f9bab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjBvZmZpY2V8ZW58MHx8fHwxNzYxOTc4MjcyfDA&ixlib=rb-4.1.0&q=80&w=1080",

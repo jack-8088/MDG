@@ -1,0 +1,38 @@
+import Image from 'next/image';
+import { LoginForm } from '@/components/login-form';
+import { Icons } from '@/components/icons';
+import placeholderData from '@/lib/placeholder-images.json';
+const { placeholderImages } = placeholderData;
+
+
+export default function LoginPage() {
+  const loginBg = placeholderImages.find(
+    (image) => image.id === 'login-background'
+  );
+
+  return (
+    <main className="relative flex min-h-screen flex-col items-center justify-center p-4">
+      {loginBg && (
+        <Image
+          src={loginBg.imageUrl}
+          alt={loginBg.description}
+          fill
+          className="object-cover object-center"
+          data-ai-hint={loginBg.imageHint}
+          priority
+        />
+      )}
+      <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
+      <div className="relative z-10 flex flex-col items-center space-y-4 text-center">
+        <Icons.logo className="h-16 w-16 text-primary-foreground" />
+        <h1 className="font-headline text-4xl font-bold tracking-tight text-primary-foreground md:text-5xl">
+          M.D.G Multi-Speciality
+        </h1>
+        <p className="max-w-md text-lg text-primary-foreground/80">
+          Your journey to holistic wellness starts here.
+        </p>
+      </div>
+      <LoginForm />
+    </main>
+  );
+}

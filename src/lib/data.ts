@@ -1,4 +1,4 @@
-import type { Patient, Appointment, Remedy, CaseHistoryEntry } from './types';
+import type { Patient, Appointment, Remedy, CaseHistoryEntry, Doctor, Service } from './types';
 import placeholderData from './placeholder-images.json';
 const { placeholderImages } = placeholderData;
 
@@ -129,4 +129,51 @@ export const wellnessData = [
   { month: 'Jun', score: 70 },
   { month: 'Jul', score: 75 },
   { month: 'Aug', score: 82 },
+];
+
+export const services: Service[] = [
+  {
+    title: 'General Consultation',
+    description: 'Comprehensive evaluation of your health concerns with our expert practitioners.',
+    icon: 'Stethoscope',
+  },
+  {
+    title: 'Homeopathic Remedies',
+    description: 'Personalized remedy plans to stimulate your body\'s natural healing abilities.',
+    icon: 'Pill',
+  },
+  {
+    title: 'Wellness Programs',
+    description: 'Customized programs to help you achieve your long-term health and wellness goals.',
+    icon: 'HeartPulse',
+  },
+  {
+    title: 'Advanced Diagnostics',
+    description: 'Utilizing modern diagnostic tools to get a complete picture of your health.',
+    icon: 'Microscope',
+  },
+];
+
+export const doctors: Doctor[] = [
+  {
+    id: 'doc1',
+    name: 'Dr. Evelyn Reed',
+    specialty: 'Classical Homeopathy',
+    bio: 'With over 15 years of experience, Dr. Reed is a renowned expert in treating chronic conditions through homeopathy.',
+    avatarUrl: placeholderImages.find(img => img.id === 'doctor-avatar-1')?.imageUrl || '',
+  },
+  {
+    id: 'doc2',
+    name: 'Dr. Marcus Thorne',
+    specialty: 'Acupuncture & Herbal Medicine',
+    bio: 'Dr. Thorne integrates traditional Chinese medicine with modern techniques for holistic healing.',
+    avatarUrl: placeholderImages.find(img => img.id === 'doctor-avatar-2')?.imageUrl || '',
+  },
+  {
+    id: 'doc3',
+    name: 'Dr. Anya Sharma',
+    specialty: 'Naturopathic Nutrition',
+    bio: 'Dr. Sharma specializes in creating personalized nutrition plans to address underlying health issues.',
+    avatarUrl: placeholderImages.find(img => img.id === 'doctor-avatar-3')?.imageUrl || '',
+  },
 ];
