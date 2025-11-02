@@ -4,11 +4,11 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Stethoscope, Pill, HeartPulse, Microscope, Calendar as CalendarIcon } from 'lucide-react';
+import { Stethoscope, Pill, HeartPulse, Microscope, Calendar as CalendarIcon, MapPin, Phone, Mail } from 'lucide-react';
 import { doctors, services, commonDiseases } from '@/lib/data';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Icons } from '@/components/icons';
+import { Icons } from '@/components/ui/icons';
 import placeholderData from '@/lib/placeholder-images.json';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -66,7 +66,7 @@ export default function HomePage() {
               Discover a new standard in multi-speciality healthcare. Our expert team is dedicated to your well-being, offering personalized and comprehensive treatment plans.
             </p>
             <Button asChild size="lg" className="mt-8 transition-transform duration-300 ease-in-out hover:scale-105">
-              <Link href="/login">Book Your Appointment</Link>
+              <Link href="#book">Book Your Appointment</Link>
             </Button>
           </div>
         </section>
@@ -222,6 +222,60 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section id="contact" className="py-12 md:py-24 bg-secondary">
+          <div className="container px-4 md:px-6">
+            <div className="text-center mb-12">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">Contact & Location</h2>
+              <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
+                We're here to help. Reach out to us or visit our clinic.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="font-headline">Our Clinic</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-start gap-4">
+                      <MapPin className="h-6 w-6 text-primary mt-1" />
+                      <div>
+                        <h3 className="font-semibold">Address</h3>
+                        <p className="text-muted-foreground">M.D.G Multi-Speciality, near Z.P. School, Rethare Budruk, Satara, Tal-Karad, Maharashtra 415108, India</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-4">
+                      <Phone className="h-6 w-6 text-primary mt-1" />
+                      <div>
+                        <h3 className="font-semibold">Phone</h3>
+                        <p className="text-muted-foreground">(+91) 123-456-7890</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-4">
+                      <Mail className="h-6 w-6 text-primary mt-1" />
+                      <div>
+                        <h3 className="font-semibold">Email</h3>
+                        <p className="text-muted-foreground">contact@mdgmultispeciality.com</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+              <div className="rounded-lg overflow-hidden aspect-video">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3803.50428399587!2d74.15286307592966!3d17.24151120612068!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc183b5d7b56d33%3A0x8f24b85c1b7f0b4d!2sM.D.G%20Multi-Speciality!5e0!3m2!1sen!2sin!4v1721503792379!5m2!1sen!2sin"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen={true}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </main>
 
       <footer className="bg-background border-t">
@@ -232,3 +286,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
