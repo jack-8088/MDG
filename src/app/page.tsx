@@ -29,7 +29,7 @@ export default function HomePage() {
     <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
         <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex flex-1 items-center gap-2">
             <Icons.logo className="h-8 w-8 text-primary" />
             <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi-Speciality</span>
           </Link>
@@ -40,9 +40,11 @@ export default function HomePage() {
             <Link href="#book" className="hover:text-primary transition-colors">Book Now</Link>
             <Link href="#contact" className="hover:text-primary transition-colors">Contact</Link>
           </nav>
-          <Button asChild>
-            <Link href="/login">Login</Link>
-          </Button>
+          <div className="flex flex-1 justify-end">
+            <Button asChild>
+                <Link href="/login">Login</Link>
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -142,7 +144,7 @@ export default function HomePage() {
                 Homeopathy can provide relief for a wide range of acute and chronic conditions.
               </p>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {commonDiseases.map((disease) => (
                 <Card key={disease.id} className="overflow-hidden hover:shadow-lg transition-shadow">
                   {disease.imageUrl && (
@@ -295,3 +297,4 @@ export default function HomePage() {
     
 
     
+
