@@ -13,11 +13,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/firebase";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 import { useToast } from "@/hooks/use-toast";
 import React, { useEffect, useState } from "react";
 import { useUser } from "@/firebase";
 import { Separator } from "./ui/separator";
+
+const DEMO_PATIENT_EMAIL = 'jane.doe@example.com';
+const DEMO_DOCTOR_EMAIL = 'evelyn.reed@example.com';
+const DEMO_PASSWORD = 'password123';
 
 export function LoginForm() {
   const router = useRouter();
@@ -34,11 +38,31 @@ export function LoginForm() {
       await signInWithEmailAndPassword(auth, email, password);
       // Let the useEffect handle the redirect
     } catch (error: any) {
-      console.error(error);
+      // If sign-in fails because the user doesn't exist, try creating them.
+      // This is for the demo accounts to work out-of-the-box.
+      if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
+        if ( (email === DEMO_PATIENT_EMAIL || email === DEMO_DOCTOR_EMAIL) && password === DEMO_PASSWORD) {
+          try {
+            await createUserWithEmailAndPassword(auth, email, password);
+            // The onAuthStateChanged listener in useUser will handle the redirect.
+            return;
+          } catch (creationError: any) {
+             console.error("Demo user creation failed:", creationError);
+             toast({
+                variant: "destructive",
+                title: "Demo Setup Failed",
+                description: `Could not create demo user: ${creationError.message}`,
+              });
+              return;
+          }
+        }
+      }
+
+      console.error("Login failed:", error);
       toast({
         variant: "destructive",
         title: "Login Failed",
-        description: error.message || "An unknown error occurred.",
+        description: "Invalid email or password. Please try again.",
       });
     }
   };
@@ -55,11 +79,11 @@ export function LoginForm() {
 
   const setDemoCredentials = (type: 'patient' | 'doctor') => {
     if (type === 'patient') {
-      setEmail('jane.doe@example.com');
-      setPassword('password123');
+      setEmail(DEMO_PATIENT_EMAIL);
+      setPassword(DEMO_PASSWORD);
     } else if (type === 'doctor') {
-      setEmail('evelyn.reed@example.com');
-      setPassword('password123');
+      setEmail(DEMO_DOCTOR_EMAIL);
+      setPassword(DEMO_PASSWORD);
     }
   };
 
