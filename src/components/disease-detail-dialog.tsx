@@ -15,9 +15,8 @@ import {
   DialogClose,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import type { CommonDisease } from '@/lib/types';
-import { Separator } from './ui/separator';
+import { ArrowLeft } from 'lucide-react';
 
 type DiseaseDetailDialogProps = {
   disease: CommonDisease;
@@ -28,10 +27,16 @@ export function DiseaseDetailDialog({ disease, children }: DiseaseDetailDialogPr
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="max-w-2xl">
-        <DialogHeader>
+      <DialogContent className="max-w-2xl p-0">
+        <DialogClose asChild>
+            <Button variant="ghost" size="icon" className="absolute left-4 top-4 rounded-full h-8 w-8 z-20 bg-background/50 hover:bg-background/80">
+              <ArrowLeft className="h-4 w-4" />
+              <span className="sr-only">Back</span>
+            </Button>
+        </DialogClose>
+        <DialogHeader className="space-y-0">
           {disease.imageUrl && (
-            <div className="relative aspect-video rounded-t-lg overflow-hidden mb-4 -mt-6 -mx-6">
+            <div className="relative aspect-video rounded-t-lg overflow-hidden">
               <Image
                 src={disease.imageUrl}
                 alt={disease.name}
@@ -41,15 +46,17 @@ export function DiseaseDetailDialog({ disease, children }: DiseaseDetailDialogPr
               />
             </div>
           )}
-          <DialogTitle className="font-headline text-2xl">{disease.name}</DialogTitle>
-          <DialogDescription>
-            <span className="font-semibold">Common Symptoms:</span> {disease.symptoms}
-          </DialogDescription>
+           <div className='p-6 pb-2'>
+                <DialogTitle className="font-headline text-2xl">{disease.name}</DialogTitle>
+                <DialogDescription>
+                    <span className="font-semibold">Common Symptoms:</span> {disease.symptoms}
+                </DialogDescription>
+           </div>
         </DialogHeader>
-        <div className="prose prose-sm max-w-none text-muted-foreground">
+        <div className="prose prose-sm max-w-none text-muted-foreground px-6 pb-6">
           <p>{disease.description}</p>
         </div>
-        <DialogFooter className="flex-col sm:flex-row sm:items-center sm:justify-center gap-4 mt-4 bg-primary/10 p-6 rounded-lg">
+        <DialogFooter className="flex-col sm:flex-row sm:items-center sm:justify-center gap-4 bg-primary/10 p-6 rounded-b-lg">
           <div className="text-center">
             <p className="font-semibold text-primary">
               Consult our doctor, book your appointment today and get relief from day one.
@@ -59,11 +66,6 @@ export function DiseaseDetailDialog({ disease, children }: DiseaseDetailDialogPr
             <Button asChild size="lg">
               <Link href="#book">Book Your Appointment</Link>
             </Button>
-            <DialogClose asChild>
-              <Button variant="outline" size="lg">
-                Back
-              </Button>
-            </DialogClose>
           </div>
         </DialogFooter>
       </DialogContent>
