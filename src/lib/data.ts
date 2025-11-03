@@ -1,6 +1,6 @@
 
 
-import type { Patient, Appointment, Remedy, CaseHistoryEntry, Doctor, Service, CommonDisease, DoctorPatient } from './types';
+import type { Patient, Appointment, Remedy, CaseHistoryEntry, Doctor, Service, CommonDisease, DoctorPatient, Review } from './types';
 import placeholderData from './placeholder-images.json';
 const { placeholderImages } = placeholderData;
 
@@ -258,8 +258,8 @@ export const commonDiseases: CommonDisease[] = [
     name: 'Asthma',
     symptoms: 'Wheezing, shortness of breath, chest tightness.',
     description: 'Asthma is a chronic disease that affects your lungs. It causes inflammation and narrowing of the airways, making breathing difficult. Homeopathy can be a supportive therapy to help manage symptoms, reduce the frequency of attacks, and improve overall lung function.',
-    imageUrl: placeholderImages.find(img => img.id === 'disease-asthma')?.imageUrl || '',
-    imageHint: placeholderImages.find(img => img.id === 'disease-asthma')?.imageHint || '',
+    imageUrl: "https://images.unsplash.com/photo-1631217872955-a22a27b14065?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhc3RobWElMjBpbmhhbGVyfGVufDB8fHx8MTc2MjE2MDQ0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+    imageHint: "asthma inhaler",
   },
   {
     id: 'dis8',
@@ -318,3 +318,42 @@ export const doctorPatients: DoctorPatient[] = [
     avatarUrl: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYWxlJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyMjQwMzM1fDA&ixlib=rb-4.1.0&q=80&w=1080'
   },
 ];
+
+
+export const reviews: Review[] = [
+    {
+      id: 'rev1',
+      name: 'Priya Sharma',
+      avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MjQwNTQ3OXww&ixlib=rb-4.1.0&q=80&w=200',
+      rating: 5,
+      review: "Dr. Gholap is incredibly patient and knowledgeable. The clinic is clean and the staff is very welcoming. My chronic migraines have significantly reduced."
+    },
+    {
+      id: 'rev2',
+      name: 'Amit Patel',
+      avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYWxlJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyMjQwMzM1fDA&ixlib=rb-4.1.0&q=80&w=200',
+      rating: 5,
+      review: "A fantastic experience. Dr. Reed took the time to understand my issues completely. The homeopathic treatment has worked wonders for my son's allergies."
+    },
+    {
+      id: 'rev3',
+      name: 'Sunita Rao',
+      avatarUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MjQwNTQ3OXww&ixlib=rb-4.1.0&q=80&w=200',
+      rating: 4,
+      review: "Very professional and caring doctors. The appointment booking process was smooth. The only downside is the waiting time can be a bit long sometimes."
+    },
+    {
+      id: 'rev4',
+      name: 'Rajesh Kumar',
+      avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYWxlJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyMjQwMzM1fDA&ixlib=rb-4.1.0&q=80&w=200',
+      rating: 5,
+      review: "The best homeopathic clinic in Mumbai. I came here for my digestive issues and the treatment was very effective. Highly recommend their services."
+    },
+     {
+      id: 'rev5',
+      name: 'Anjali Desai',
+      avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MjQwNTQ3OXww&ixlib=rb-4.1.0&q=80&w=200',
+      rating: 5,
+      review: "I've been visiting for my skin problems and have seen a remarkable improvement. The doctors are not only experts but also very compassionate."
+    }
+  ];

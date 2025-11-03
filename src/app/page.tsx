@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Stethoscope, Pill, HeartPulse, Microscope, Calendar as CalendarIcon, MapPin, Phone, Mail } from 'lucide-react';
-import { doctors, services, commonDiseases } from '@/lib/data';
+import { doctors, services, commonDiseases, reviews } from '@/lib/data';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Icons } from '@/components/ui/icons';
@@ -19,6 +19,8 @@ import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { DiseaseDetailDialog } from '@/components/disease-detail-dialog';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { StarRating } from '@/components/ui/star-rating';
 
 const { placeholderImages } = placeholderData;
 
@@ -39,6 +41,7 @@ export default function HomePage() {
             <Link href="#services" className="hover:text-primary transition-colors">Services</Link>
             <Link href="#doctors" className="hover:text-primary transition-colors">Doctors</Link>
             <Link href="#diseases" className="hover:text-primary transition-colors">Common Diseases</Link>
+            <Link href="#testimonials" className="hover:text-primary transition-colors">Testimonials</Link>
             <Link href="#book" className="hover:text-primary transition-colors">Book Now</Link>
             <Link href="#contact" className="hover:text-primary transition-colors">Contact</Link>
           </nav>
@@ -180,6 +183,50 @@ export default function HomePage() {
                 </DiseaseDetailDialog>
               ))}
             </div>
+          </div>
+        </section>
+        
+        <section id="testimonials" className="py-12 md:py-24">
+          <div className="container mx-auto px-4 md:px-6">
+            <div className="text-center mb-12">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">What Our Patients Say</h2>
+              <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
+                Real stories from people who have found health and healing with us.
+              </p>
+            </div>
+            <Carousel
+              opts={{
+                align: "start",
+                loop: true,
+              }}
+              className="w-full max-w-5xl mx-auto"
+            >
+              <CarouselContent>
+                {reviews.map((review) => (
+                  <CarouselItem key={review.id} className="md:basis-1/2 lg:basis-1/3">
+                    <div className="p-1 h-full">
+                      <Card className="flex flex-col h-full">
+                        <CardHeader className="flex-row gap-4 items-center">
+                          <Avatar className="h-14 w-14">
+                            <AvatarImage src={review.avatarUrl} alt={review.name} />
+                            <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
+                          </Avatar>
+                          <div>
+                            <CardTitle className="text-lg font-semibold">{review.name}</CardTitle>
+                            <StarRating rating={review.rating} />
+                          </div>
+                        </CardHeader>
+                        <CardContent className="flex-grow">
+                          <p className="text-muted-foreground text-sm italic">"{review.review}"</p>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious className="hidden sm:flex" />
+              <CarouselNext className="hidden sm:flex" />
+            </Carousel>
           </div>
         </section>
 

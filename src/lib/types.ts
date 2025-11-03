@@ -77,3 +77,11 @@ export type FirebasePatient = {
   lastVisit: string;
   avatarUrl: string;
 }
+
+export type Review = {
+    id: string;
+    name: string;
+    avatarUrl: string;
+    rating: number;
+    review: string;
+};
