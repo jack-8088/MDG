@@ -1,3 +1,6 @@
+
+'use client';
+
 import {
   Card,
   CardContent,
@@ -13,15 +16,23 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { appointments, caseHistory, doctorPatients } from '@/lib/data';
+import { appointments, caseHistory, doctorPatients, doctors } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Activity, Users, Calendar, FileText } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useUser } from '@/firebase';
 
 
 export default function DoctorDashboard() {
+  const { user } = useUser();
+  
+  // In a real app, you would fetch doctor data based on the logged-in user's ID.
+  // For this demo, we'll find the doctor from the mock data.
+  const doctor = doctors.find(d => d.name.includes(user?.email?.split('@')[0] || ''));
+
+
   const upcomingAppointments = appointments.filter(
     (a) => a.status === 'Upcoming'
   ).slice(0, 4);
@@ -30,13 +41,21 @@ export default function DoctorDashboard() {
 
   return (
     <div className="grid gap-6">
-       <div className="lg:col-span-3">
-        <h1 className="font-headline text-3xl font-bold tracking-tight">
-          Doctor Dashboard
-        </h1>
-        <p className="text-muted-foreground">
-          Welcome back, Dr. Reed! Here's your clinic overview.
-        </p>
+       <div className="mb-6 flex items-center gap-4">
+        {doctor && (
+            <Avatar className="h-16 w-16">
+              <AvatarImage src={doctor.avatarUrl} />
+              <AvatarFallback>{doctor.name.charAt(0)}</AvatarFallback>
+            </Avatar>
+        )}
+        <div>
+          <h1 className="font-headline text-3xl font-bold tracking-tight">
+            Welcome back, {doctor?.name || 'Doctor'}!
+          </h1>
+          <p className="text-muted-foreground">
+            Here's a quick overview of your clinic's activities.
+          </p>
+        </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
