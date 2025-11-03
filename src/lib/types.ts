@@ -58,6 +58,7 @@ export type CommonDisease = {
   id: string;
   name: string;
   symptoms: string;
+  description?: string;
   imageUrl: string;
   imageHint: string;
 };

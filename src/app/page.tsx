@@ -18,6 +18,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
+import { DiseaseDetailDialog } from '@/components/disease-detail-dialog';
 
 const { placeholderImages } = placeholderData;
 
@@ -156,25 +157,27 @@ export default function HomePage() {
             </div>
             <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 max-w-6xl mx-auto">
               {commonDiseases.map((disease) => (
-                <Card key={disease.id} className="overflow-hidden hover:shadow-lg transition-shadow bg-blue-200 text-black border-blue-300">
-                  {disease.imageUrl && (
-                    <div className="aspect-video relative">
-                       <Image
-                          src={disease.imageUrl}
-                          alt={disease.name}
-                          fill
-                          className="object-cover"
-                          data-ai-hint={disease.imageHint}
-                      />
-                    </div>
-                  )}
-                  <CardHeader>
-                    <CardTitle className="font-headline text-base">{disease.name}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription className="text-xs text-black/70">{disease.symptoms}</CardDescription>
-                  </CardContent>
-                </Card>
+                <DiseaseDetailDialog key={disease.id} disease={disease}>
+                  <Card className="overflow-hidden hover:shadow-lg transition-all hover:-translate-y-1 cursor-pointer bg-blue-200 text-black border-blue-300 h-full flex flex-col">
+                    {disease.imageUrl && (
+                      <div className="aspect-video relative">
+                         <Image
+                            src={disease.imageUrl}
+                            alt={disease.name}
+                            fill
+                            className="object-cover"
+                            data-ai-hint={disease.imageHint}
+                        />
+                      </div>
+                    )}
+                    <CardHeader>
+                      <CardTitle className="font-headline text-base">{disease.name}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                      <CardDescription className="text-xs text-black/70">{disease.symptoms}</CardDescription>
+                    </CardContent>
+                  </Card>
+                </DiseaseDetailDialog>
               ))}
             </div>
           </div>
