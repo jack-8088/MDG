@@ -1,18 +1,17 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useEffect } from 'react';
+import { useFormStatus } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { getCaseSummary, getRemedySuggestions } from '@/app/actions';
-import { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Sparkles, Lightbulb } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -45,8 +44,8 @@ function SubmitButton({ action }: { action: 'summarize' | 'suggest' }) {
 
 export function CaseHistoryAI({ fullHistoryText }: { fullHistoryText: string }) {
   const { toast } = useToast();
-  const [summaryState, summaryFormAction] = useFormState(getCaseSummary, initialState);
-  const [suggestionState, suggestionFormAction] = useFormState(getRemedySuggestions, { ...initialState, summary: summaryState.summary });
+  const [summaryState, summaryFormAction] = useActionState(getCaseSummary, initialState);
+  const [suggestionState, suggestionFormAction] = useActionState(getRemedySuggestions, { ...initialState, summary: summaryState.summary });
   
   useEffect(() => {
     if (summaryState.message && summaryState.message !== 'Invalid case history.') {
