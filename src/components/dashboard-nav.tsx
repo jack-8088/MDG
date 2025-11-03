@@ -12,7 +12,10 @@ import {
   Pill,
   Settings,
   User,
-  HeartPulse
+  HeartPulse,
+  Shield,
+  Briefcase,
+  Bot,
 } from 'lucide-react';
 import {
   SidebarMenu,
@@ -23,26 +26,39 @@ import {
 import { cn } from '@/lib/utils';
 import { useUser } from '@/firebase';
 
-const navItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, role: 'patient' },
-  { href: '/dashboard/doctor', label: 'Doctor Dashboard', icon: HeartPulse, role: 'doctor' },
-  { href: '/dashboard/appointments', label: 'Appointments', icon: Calendar, role: 'all' },
-  { href: '/dashboard/case-history', label: 'Case History', icon: FileText, role: 'all' },
-  { href: '/dashboard/telehealth', label: 'Telehealth', icon: Video, role: 'all' },
-  { href: '/dashboard/repertory-search', label: 'Repertory Search', icon: Search, role: 'all' },
-  { href: '/dashboard/remedies', label: 'Remedies', icon: Pill, role: 'all' },
+const patientNavItems = [
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/dashboard/appointments', label: 'Appointments', icon: Calendar },
+  { href: '/dashboard/telehealth', label: 'Telehealth', icon: Video },
+];
+
+const doctorNavItems = [
+  { href: '/dashboard/doctor', label: 'Doctor Dashboard', icon: HeartPulse },
+  { href: '/dashboard/case-history', label: 'Manage Patients', icon: FileText },
+  { href: '/dashboard/repertory-search', label: 'Repertory Search', icon: Search },
+  { href: '/dashboard/remedies', label: 'Remedies', icon: Pill },
+];
+
+const adminNavItems = [
+    { href: '/dashboard/admin/doctors', label: 'Manage Doctors', icon: Briefcase },
+    { href: '/dashboard/admin/diseases', label: 'Manage Diseases', icon: Bot },
 ];
 
 const accountItems = [
-    { href: '/dashboard/profile', label: 'Profile', icon: User, role: 'all' },
-    { href: '/dashboard/settings', label: 'Settings', icon: Settings, role: 'all' },
+    { href: '/dashboard/profile', label: 'Profile', icon: User },
+    { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ]
 
 // A simple (and not very secure) way to check roles for the demo.
 // In a real app, this would be based on custom claims or a database lookup.
 const DEMO_DOCTOR_EMAIL = 'evelyn.reed@example.com';
+const DEMO_ADMIN_EMAIL = 'admin@example.com';
+
 const useRole = () => {
     const { user } = useUser();
+    if (user?.email === DEMO_ADMIN_EMAIL) {
+        return 'admin';
+    }
     if (user?.email === DEMO_DOCTOR_EMAIL) {
         return 'doctor';
     }
@@ -61,9 +77,9 @@ export function DashboardNav() {
     }
   };
 
-  const renderNav = (items: typeof navItems) => (
+  const renderNav = (items: {href: string, label: string, icon: React.ElementType}[]) => (
     <SidebarMenu>
-      {items.filter(item => item.role === 'all' || item.role === role).map((item) => {
+      {items.map((item) => {
         const isActive = pathname === item.href;
         return (
           <SidebarMenuItem key={item.label}>
@@ -86,7 +102,35 @@ export function DashboardNav() {
   );
 
   return <div className="flex flex-col justify-between h-full">
-      {renderNav(navItems)}
+      <div>
+        {role === 'patient' && renderNav(patientNavItems)}
+        {role === 'doctor' && renderNav(doctorNavItems)}
+        {role === 'admin' && (
+            <>
+             <SidebarMenu>
+                <SidebarMenuItem>
+                    <SidebarMenuButton
+                    asChild
+                    isActive={pathname.startsWith('/dashboard/admin')}
+                    tooltip={'Admin Dashboard'}
+                    className={cn('font-semibold')}
+                    onClick={handleLinkClick}
+                    >
+                    <Link href={'/dashboard/admin'}>
+                        <Shield />
+                        <span>Admin</span>
+                    </Link>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+             </SidebarMenu>
+             {pathname.startsWith('/dashboard/admin') && (
+                <div className='ml-4'>
+                    {renderNav(adminNavItems)}
+                </div>
+             )}
+            </>
+        )}
+      </div>
       {renderNav(accountItems)}
   </div>;
 }

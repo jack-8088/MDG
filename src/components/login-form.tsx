@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRouter } from "next/navigation";
@@ -21,6 +22,7 @@ import { Separator } from "./ui/separator";
 
 const DEMO_PATIENT_EMAIL = 'jane.doe@example.com';
 const DEMO_DOCTOR_EMAIL = 'evelyn.reed@example.com';
+const DEMO_ADMIN_EMAIL = 'admin@example.com';
 const DEMO_PASSWORD = 'password123';
 
 export function LoginForm() {
@@ -41,7 +43,7 @@ export function LoginForm() {
       // If sign-in fails because the user doesn't exist, try creating them.
       // This is for the demo accounts to work out-of-the-box.
       if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
-        if ( (email === DEMO_PATIENT_EMAIL || email === DEMO_DOCTOR_EMAIL) && password === DEMO_PASSWORD) {
+        if ( (email === DEMO_PATIENT_EMAIL || email === DEMO_DOCTOR_EMAIL || email === DEMO_ADMIN_EMAIL) && password === DEMO_PASSWORD) {
           try {
             await createUserWithEmailAndPassword(auth, email, password);
             // The onAuthStateChanged listener in useUser will handle the redirect.
@@ -73,17 +75,24 @@ export function LoginForm() {
         title: "Login Successful",
         description: "Redirecting to your dashboard...",
       });
-      router.push("/dashboard");
+       if (user.email === DEMO_ADMIN_EMAIL) {
+        router.push("/dashboard/admin");
+      } else {
+        router.push("/dashboard");
+      }
     }
   }, [user, isUserLoading, router, toast]);
 
-  const setDemoCredentials = (type: 'patient' | 'doctor') => {
+  const setDemoCredentials = (type: 'patient' | 'doctor' | 'admin') => {
     if (type === 'patient') {
       setEmail(DEMO_PATIENT_EMAIL);
       setPassword(DEMO_PASSWORD);
     } else if (type === 'doctor') {
       setEmail(DEMO_DOCTOR_EMAIL);
       setPassword(DEMO_PASSWORD);
+    } else if (type === 'admin') {
+        setEmail(DEMO_ADMIN_EMAIL);
+        setPassword(DEMO_PASSWORD);
     }
   };
 
@@ -122,6 +131,9 @@ export function LoginForm() {
             <div className="flex gap-2">
                 <Button variant="outline" className="w-full" type="button" onClick={() => setDemoCredentials('patient')}>Login as Patient</Button>
                 <Button variant="outline" className="w-full" type="button" onClick={() => setDemoCredentials('doctor')}>Login as Doctor</Button>
+            </div>
+             <div className="flex gap-2">
+                <Button variant="outline" className="w-full" type="button" onClick={() => setDemoCredentials('admin')}>Login as Admin</Button>
             </div>
             <p className="text-center text-xs text-muted-foreground">(Password for all demo accounts: <span className="font-mono">password123</span>)</p>
           </div>

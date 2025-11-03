@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -23,12 +24,17 @@ import Link from 'next/link';
 import { WellnessChart } from './components/wellness-chart';
 import { useUser } from '@/firebase';
 import DoctorDashboard from './doctor/page';
+import AdminDashboard from './admin/page';
 
 // A simple (and not very secure) way to check roles for the demo.
 // In a real app, this would be based on custom claims or a database lookup.
 const DEMO_DOCTOR_EMAIL = 'evelyn.reed@example.com';
+const DEMO_ADMIN_EMAIL = 'admin@example.com';
 const useRole = () => {
     const { user } = useUser();
+    if (user?.email === DEMO_ADMIN_EMAIL) {
+        return 'admin';
+    }
     if (user?.email === DEMO_DOCTOR_EMAIL) {
         return 'doctor';
     }
@@ -134,6 +140,9 @@ export default function DashboardPage() {
     return <div>Loading...</div>; // Or a proper skeleton loader
   }
   
+  if (role === 'admin') {
+    return <AdminDashboard />;
+  }
   if (role === 'doctor') {
     return <DoctorDashboard />;
   }
