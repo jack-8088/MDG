@@ -1,4 +1,5 @@
-import type { Patient, Appointment, Remedy, CaseHistoryEntry, Doctor, Service, CommonDisease } from './types';
+
+import type { Patient, Appointment, Remedy, CaseHistoryEntry, Doctor, Service, CommonDisease, DoctorPatient } from './types';
 import placeholderData from './placeholder-images.json';
 const { placeholderImages } = placeholderData;
 
@@ -271,9 +272,33 @@ export const commonDiseases: CommonDisease[] = [
 ];
 
 
-export const doctorPatients = [
-  { id: '1', name: 'Jane Doe', lastActivity: 'Follow-up', lastVisit: '2024-07-24' },
-  { id: '2', name: 'John Smith', lastActivity: 'New Case', lastVisit: '2024-08-02' },
-  { id: '3', name: 'Emily White', lastActivity: 'Prescription Refill', lastVisit: '2024-06-18' },
-  { id: '4', name: 'Michael Brown', lastActivity: 'Initial Consultation', lastVisit: '2024-05-30' },
+export const doctorPatients: DoctorPatient[] = [
+  { 
+    id: '1', 
+    name: 'Jane Doe', 
+    lastActivity: 'Follow-up', 
+    lastVisit: '2024-07-24', 
+    avatarUrl: placeholderImages.find(img => img.id === 'patient-avatar-1')?.imageUrl || ''
+  },
+  { 
+    id: '2', 
+    name: 'John Smith', 
+    lastActivity: 'New Case', 
+    lastVisit: '2024-08-02', 
+    avatarUrl: 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYWxlJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyMjQwMzM1fDA&ixlib=rb-4.1.0&q=80&w=1080'
+  },
+  { 
+    id: '3', 
+    name: 'Emily White', 
+    lastActivity: 'Prescription Refill', 
+    lastVisit: '2024-06-18', 
+    avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MjI0MDMzNnww&ixlib=rb-4.1.0&q=80&w=1080'
+  },
+  { 
+    id: '4', 
+    name: 'Michael Brown', 
+    lastActivity: 'Initial Consultation', 
+    lastVisit: '2024-05-30',
+    avatarUrl: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYWxlJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyMjQwMzM1fDA&ixlib=rb-4.1.0&q=80&w=1080'
+  },
 ];

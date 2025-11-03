@@ -1,3 +1,4 @@
+
 export type Patient = {
   id: string;
   name: string;
@@ -56,4 +57,12 @@ export type CommonDisease = {
   symptoms: string;
   imageUrl: string;
   imageHint: string;
+};
+
+export type DoctorPatient = {
+  id: string;
+  name: string;
+  lastActivity: string;
+  lastVisit: string;
+  avatarUrl: string;
 };
