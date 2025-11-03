@@ -23,12 +23,12 @@ export default function LoginPage() {
         />
       )}
       <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
-      <div className="relative z-10 flex flex-col items-center space-y-4 text-center">
-        <Icons.logo className="h-16 w-16 text-primary-foreground" />
-        <h1 className="font-headline text-4xl font-bold tracking-tight text-primary-foreground md:text-5xl">
+      <div className="relative z-10 flex flex-col items-center space-y-4 text-center text-primary-foreground [text-shadow:0_2px_4px_rgba(0,0,0,0.4)]">
+        <Icons.logo className="h-16 w-16" />
+        <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
           M.D.G Multi-Speciality
         </h1>
-        <p className="max-w-md text-lg text-primary-foreground/80">
+        <p className="max-w-md text-lg text-primary-foreground/90">
           Your journey to holistic wellness starts here.
         </p>
       </div>
