@@ -65,6 +65,7 @@ export const caseHistory: CaseHistoryEntry[] = [
     patientName: 'Jane Doe',
     diagnosis: 'Chronic Migraine',
     prescribedRemedies: [{ name: 'Belladonna', potency: '30C' }],
+    status: 'In Progress',
   },
   {
     id: 'ch2',
@@ -74,6 +75,7 @@ export const caseHistory: CaseHistoryEntry[] = [
     patientName: 'Jane Doe',
     diagnosis: 'Chronic Migraine (Improving)',
     prescribedRemedies: [{ name: 'Natrum Muriaticum', potency: '200C' }],
+    status: 'In Progress',
   },
   {
     id: 'ch3',
@@ -83,6 +85,7 @@ export const caseHistory: CaseHistoryEntry[] = [
     patientName: 'Jane Doe',
     diagnosis: 'Acute Coryza',
     prescribedRemedies: [{ name: 'Aconite', potency: '30C' }],
+    status: 'In Progress',
   },
   {
     id: 'ch4',
@@ -92,6 +95,8 @@ export const caseHistory: CaseHistoryEntry[] = [
     patientName: 'John Smith',
     diagnosis: 'Chronic Dyspepsia',
     prescribedRemedies: [{ name: 'Nux Vomica', potency: '30C' }],
+    status: 'Completed',
+    remarks: 'Patient reports significant improvement in digestive health. Advised on dietary changes. No further treatment needed at this time.'
   }
 ];
 

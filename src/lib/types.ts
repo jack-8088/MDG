@@ -1,4 +1,5 @@
 
+
 export type Patient = {
   id: string;
   name: string;
@@ -35,6 +36,8 @@ export type CaseHistoryEntry = {
   patientName?: string;
   diagnosis?: string;
   prescribedRemedies?: { name: string; potency: string }[];
+  status: 'In Progress' | 'Completed';
+  remarks?: string;
 };
 
 export type Service = {
