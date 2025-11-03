@@ -2,26 +2,34 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { PlusCircle, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-// For this example, we'll use the static data, but in a real app this would
-// come from a useCollection hook listening to a /diseases collection.
-import { commonDiseases as initialDiseasesData } from '@/lib/data';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
+import type { CommonDisease } from '@/lib/types';
+import { DiseaseActions } from './components/disease-actions';
 
 export default function ManageDiseasesPage() {
+  const firestore = useFirestore();
   const [searchTerm, setSearchTerm] = useState('');
 
+  const diseasesQuery = useMemoFirebase(() => {
+    return collection(firestore, 'commonDiseases');
+  }, [firestore]);
+
+  const { data: diseasesData, isLoading } = useCollection<CommonDisease>(diseasesQuery);
+
   const filteredDiseases = useMemo(() => {
-    return initialDiseasesData.filter(disease =>
+    if (!diseasesData) return [];
+    return diseasesData.filter(disease =>
       disease.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       disease.symptoms.toLowerCase().includes(searchTerm.toLowerCase())
     );
-  }, [searchTerm]);
+  }, [searchTerm, diseasesData]);
 
   return (
     <div className='space-y-6'>
@@ -34,10 +42,12 @@ export default function ManageDiseasesPage() {
             Add, edit, or remove disease information from the homepage.
           </p>
         </div>
-        <Button>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Add New Disease
-        </Button>
+        <DiseaseActions mode="add">
+          <Button>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Add New Disease
+          </Button>
+        </DiseaseActions>
       </div>
 
       <div className="relative max-w-sm">
@@ -62,7 +72,12 @@ export default function ManageDiseasesPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredDiseases.map((disease) => (
+              {isLoading && (
+                <TableRow>
+                  <TableCell colSpan={4} className="text-center">Loading diseases...</TableCell>
+                </TableRow>
+              )}
+              {!isLoading && filteredDiseases.map((disease) => (
                 <TableRow key={disease.id}>
                   <TableCell>
                     <div className="relative h-12 w-16 rounded-md overflow-hidden">
@@ -73,8 +88,12 @@ export default function ManageDiseasesPage() {
                   <TableCell className="text-sm text-muted-foreground max-w-xs truncate">{disease.symptoms}</TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2">
-                      <Button variant="ghost" size="sm">Edit</Button>
-                      <Button variant="destructive" size="sm">Remove</Button>
+                      <DiseaseActions mode="edit" disease={disease}>
+                        <Button variant="ghost" size="sm">Edit</Button>
+                      </DiseaseActions>
+                      <DiseaseActions mode="remove" disease={disease}>
+                        <Button variant="destructive" size="sm">Remove</Button>
+                      </DiseaseActions>
                     </div>
                   </TableCell>
                 </TableRow>

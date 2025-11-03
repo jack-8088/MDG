@@ -2,27 +2,35 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { PlusCircle, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-// For this example, we'll use the static data, but in a real app this would
-// come from a useCollection hook listening to the /doctors collection.
-import { doctors as initialDoctorsData } from '@/lib/data';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
+import type { Doctor } from '@/lib/types';
+import { DoctorActions } from './components/doctor-actions';
 
 export default function ManageDoctorsPage() {
+  const firestore = useFirestore();
   const [searchTerm, setSearchTerm] = useState('');
 
+  const doctorsQuery = useMemoFirebase(() => {
+    return collection(firestore, 'doctors');
+  }, [firestore]);
+
+  const { data: doctorsData, isLoading } = useCollection<Doctor>(doctorsQuery);
+
   const filteredDoctors = useMemo(() => {
-    return initialDoctorsData.filter(doctor =>
+    if (!doctorsData) return [];
+    return doctorsData.filter(doctor =>
       doctor.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       doctor.specialty.toLowerCase().includes(searchTerm.toLowerCase())
     );
-  }, [searchTerm]);
+  }, [searchTerm, doctorsData]);
 
   return (
     <div className='space-y-6'>
@@ -35,10 +43,12 @@ export default function ManageDoctorsPage() {
             Add, edit, or remove doctor profiles from the application.
           </p>
         </div>
-        <Button>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Add New Doctor
-        </Button>
+        <DoctorActions mode="add">
+          <Button>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Add New Doctor
+          </Button>
+        </DoctorActions>
       </div>
 
       <div className="relative max-w-sm">
@@ -62,7 +72,12 @@ export default function ManageDoctorsPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredDoctors.map((doctor) => (
+              {isLoading && (
+                <TableRow>
+                  <TableCell colSpan={3} className="text-center">Loading doctors...</TableCell>
+                </TableRow>
+              )}
+              {!isLoading && filteredDoctors.map((doctor) => (
                 <TableRow key={doctor.id}>
                   <TableCell>
                     <div className="flex items-center gap-4">
@@ -78,8 +93,12 @@ export default function ManageDoctorsPage() {
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2">
-                      <Button variant="ghost" size="sm">Edit</Button>
-                      <Button variant="destructive" size="sm">Remove</Button>
+                       <DoctorActions mode="edit" doctor={doctor}>
+                          <Button variant="ghost" size="sm">Edit</Button>
+                       </DoctorActions>
+                       <DoctorActions mode="remove" doctor={doctor}>
+                          <Button variant="destructive" size="sm">Remove</Button>
+                       </DoctorActions>
                     </div>
                   </TableCell>
                 </TableRow>
