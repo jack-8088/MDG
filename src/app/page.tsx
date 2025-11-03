@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Link from 'next/link';
@@ -15,12 +16,13 @@ import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { Textarea } from '@/components/ui/textarea';
-import { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { DiseaseDetailDialog } from '@/components/disease-detail-dialog';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { StarRating } from '@/components/ui/star-rating';
+import Autoplay from "embla-carousel-autoplay"
 
 const { placeholderImages } = placeholderData;
 
@@ -28,6 +30,10 @@ export default function HomePage() {
   const heroImage = placeholderImages.find(p => p.id === 'home-hero');
   const servicesBgImage = placeholderImages.find(p => p.id === 'services-background');
   const [date, setDate] = useState<Date>();
+  
+  const carouselPlugin = React.useRef(
+    Autoplay({ delay: 3000, stopOnInteraction: true })
+  )
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -195,6 +201,9 @@ export default function HomePage() {
               </p>
             </div>
             <Carousel
+              plugins={[carouselPlugin.current]}
+              onMouseEnter={carouselPlugin.current.stop}
+              onMouseLeave={carouselPlugin.current.reset}
               opts={{
                 align: "start",
                 loop: true,

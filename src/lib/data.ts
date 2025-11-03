@@ -258,7 +258,7 @@ export const commonDiseases: CommonDisease[] = [
     name: 'Asthma',
     symptoms: 'Wheezing, shortness of breath, chest tightness.',
     description: 'Asthma is a chronic disease that affects your lungs. It causes inflammation and narrowing of the airways, making breathing difficult. Homeopathy can be a supportive therapy to help manage symptoms, reduce the frequency of attacks, and improve overall lung function.',
-    imageUrl: "https://images.unsplash.com/photo-1631217872955-a22a27b14065?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhc3RobWElMjBpbmhhbGVyfGVufDB8fHx8MTc2MjE2MDQ0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+    imageUrl: placeholderImages.find(img => img.id === 'disease-asthma')?.imageUrl || '',
     imageHint: "asthma inhaler",
   },
   {
@@ -355,5 +355,20 @@ export const reviews: Review[] = [
       avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MjQwNTQ3OXww&ixlib=rb-4.1.0&q=80&w=200',
       rating: 5,
       review: "I've been visiting for my skin problems and have seen a remarkable improvement. The doctors are not only experts but also very compassionate."
+    },
+    {
+      id: 'rev6',
+      name: 'Vikram Singh',
+      avatarUrl: 'https://images.unsplash.com/photo-1566753323558-f4e0952af115?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYWxlJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyMjQwMzM1fDA&ixlib=rb-4.1.0&q=80&w=200',
+      rating: 5,
+      review: "The telehealth consultations are so convenient. Dr. Reed is just as attentive and thorough online as she is in person. A game-changer for my busy schedule."
+    },
+    {
+      id: 'rev7',
+      name: 'Nisha Gupta',
+      avatarUrl: 'https://images.unsplash.com/photo-1593104547489-5cfb3839a3b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxNXx8d29tYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjI0MDU0Nzl8MA&ixlib=rb-4.1.0&q=80&w=200',
+      rating: 4.5,
+      review: "A wonderful and holistic approach to healthcare. The entire team makes you feel comfortable. I'm very happy with the progress in my treatment."
     }
   ];
+
