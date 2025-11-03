@@ -12,6 +12,7 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogFooter,
+  DialogClose,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -48,13 +49,22 @@ export function DiseaseDetailDialog({ disease, children }: DiseaseDetailDialogPr
         <div className="prose prose-sm max-w-none text-muted-foreground">
           <p>{disease.description}</p>
         </div>
-        <DialogFooter className="flex-col sm:flex-col sm:space-x-0 items-center gap-4 mt-4 bg-primary/10 p-6 rounded-lg">
-          <p className="text-center font-semibold text-primary">
-            Consult our doctor, book your appointment today and get relief from day one.
-          </p>
-          <Button asChild size="lg">
-            <Link href="#book">Book Your Appointment</Link>
-          </Button>
+        <DialogFooter className="flex-col sm:flex-row sm:items-center sm:justify-center gap-4 mt-4 bg-primary/10 p-6 rounded-lg">
+          <div className="text-center">
+            <p className="font-semibold text-primary">
+              Consult our doctor, book your appointment today and get relief from day one.
+            </p>
+          </div>
+          <div className="flex w-full items-center justify-center gap-4">
+            <Button asChild size="lg">
+              <Link href="#book">Book Your Appointment</Link>
+            </Button>
+            <DialogClose asChild>
+              <Button variant="outline" size="lg">
+                Back
+              </Button>
+            </DialogClose>
+          </div>
         </DialogFooter>
       </DialogContent>
     </Dialog>
