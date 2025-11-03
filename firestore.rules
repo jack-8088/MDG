@@ -1,3 +1,4 @@
+
 /**
  * @fileoverview Firestore Security Rules for M.D.G Multi-Speciality (HomeoCare Hub).
  *
@@ -11,6 +12,7 @@
  * - /users/{userId}/appointments/{appointmentId}: Appointments for a specific patient; accessible to the patient and authorized doctors.
  * - /users/{userId}/medicalRecords/{medicalRecordId}: Medical records for a specific patient; accessible to the patient and authorized doctors.
  * - /doctors/{doctorId}: Stores doctor data; accessible by admins and the doctor themselves.
+ * - /doctors/{doctorId}/patients/{patientId}: Stores a doctor's patients list; only accessible by the doctor.
  * - /caseHistories/{caseHistoryId}: Case histories, with denormalized patientId and doctorId for access control.
  * - /remedies/{remedyId}: Remedy information; publicly readable.
  * - /repertoryRubrics/{rubricId}: Repertory rubric information; publicly readable.
@@ -159,22 +161,35 @@ service cloud.firestore {
     }
 
     /**
-     * @description Manages doctor data, ensuring only admins and the doctor themselves can access.
+     * @description Manages doctor data and their patients.
      * @path /doctors/{doctorId}
-     * @allow (create) Admins can create doctor profiles.
-     * @allow (get) The doctor themselves and admins can read the doctor profile.
-     * @allow (list) Only admins can list all doctor profiles.
-     * @allow (update) The doctor themselves and admins can update the doctor profile if the document exists.
-     * @allow (delete) Admins can delete doctor profiles if the document exists.
-     * @deny (create, update, delete) Regular users cannot create, update, or delete doctor profiles.
-     * @principle Restricts access to doctor data to authorized roles.
      */
     match /doctors/{doctorId} {
+      /**
+       * @description Doctor's profile data.
+       * @allow (create) Admins can create doctor profiles.
+       * @allow (get) The doctor themselves and admins can read the doctor profile.
+       * @allow (list) Only admins can list all doctor profiles.
+       * @allow (update) The doctor themselves and admins can update the doctor profile if the document exists.
+       * @allow (delete) Admins can delete doctor profiles if the document exists.
+       * @deny (create, update, delete) Regular users cannot create, update, or delete doctor profiles.
+       * @principle Restricts access to doctor data to authorized roles.
+       */
       allow create: if isAdmin();
       allow get: if isOwner(doctorId) || isAdmin();
       allow list: if isAdmin();
       allow update: if (isOwner(doctorId) || isAdmin()) && resource != null;
       allow delete: if isAdmin() && resource != null;
+
+      /**
+       * @description Manages the list of patients for a specific doctor.
+       * @path /doctors/{doctorId}/patients/{patientId}
+       * @allow (create, get, list, update, delete) Only the doctor themselves can manage their list of patients.
+       * @principle Enforces document ownership for all operations on a doctor's patient list.
+       */
+      match /patients/{patientId} {
+        allow read, write: if isOwner(doctorId);
+      }
     }
 
      /**

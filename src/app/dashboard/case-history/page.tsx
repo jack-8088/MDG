@@ -1,18 +1,78 @@
 
+'use client';
+
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { doctorPatients } from '@/lib/data';
+import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Link from 'next/link';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { MoreHorizontal, PlusCircle } from 'lucide-react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { PlusCircle } from 'lucide-react';
 import { PatientActions } from './components/patient-actions';
+import { useCollection, useFirestore, useUser, useMemoFirebase } from '@/firebase';
+import type { DoctorPatient } from '@/lib/types';
+import { collection, query } from 'firebase/firestore';
+import { useEffect } from 'react';
+import { doctorPatients as initialDoctorPatients } from '@/lib/data';
+import { setDoc, doc } from 'firebase/firestore';
+
+
+function SeedInitialData() {
+    const firestore = useFirestore();
+    const { user } = useUser();
+  
+    useEffect(() => {
+      if (user) {
+        const seedData = async () => {
+          const doctorPatientsCollection = collection(firestore, 'doctors', user.uid, 'patients');
+          for (const patient of initialDoctorPatients) {
+            // Use patient id if available, otherwise Firestore will generate one
+            const patientRef = doc(doctorPatientsCollection, patient.id);
+            try {
+              await setDoc(patientRef, {
+                  name: patient.name,
+                  lastActivity: patient.lastActivity,
+                  lastVisit: patient.lastVisit,
+                  avatarUrl: patient.avatarUrl
+              });
+            } catch (error) {
+              console.error("Error seeding patient data:", error);
+            }
+          }
+        };
+        // This is a simple seeding strategy. In a real app you might want this to be more robust,
+        // e.g., checking if data already exists to prevent overwriting.
+        // For this demo, we'll just run it once on mount if the user is a doctor.
+        seedData();
+      }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [user, firestore]);
+  
+    return null;
+}
+
 
 export default function CaseHistorySelectionPage() {
+    const firestore = useFirestore();
+    const { user } = useUser();
+
+    // Memoize the query to prevent re-renders
+    const doctorPatientsQuery = useMemoFirebase(() => {
+        if (!user) return null;
+        return query(collection(firestore, 'doctors', user.uid, 'patients'));
+    }, [firestore, user]);
+
+    const { data: doctorPatients, isLoading } = useCollection<DoctorPatient>(doctorPatientsQuery);
+
+    const isDoctor = user?.email === 'evelyn.reed@example.com';
+
+    if (isLoading) {
+        return <div>Loading patients...</div>
+    }
+
   return (
     <div>
+        {isDoctor && <SeedInitialData />}
       <div className="flex items-center justify-between mb-6">
         <div>
             <h1 className="font-headline text-3xl font-bold tracking-tight">
@@ -42,7 +102,7 @@ export default function CaseHistorySelectionPage() {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {doctorPatients.map((patient) => (
+                    {doctorPatients && doctorPatients.map((patient) => (
                         <TableRow key={patient.id}>
                             <TableCell>
                                 <div className="flex items-center gap-4">
@@ -81,4 +141,3 @@ export default function CaseHistorySelectionPage() {
     </div>
   );
 }
-

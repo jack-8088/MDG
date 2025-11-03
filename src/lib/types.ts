@@ -66,3 +66,10 @@ export type DoctorPatient = {
   lastVisit: string;
   avatarUrl: string;
 };
+
+export type FirebasePatient = {
+  name: string;
+  lastActivity: string;
+  lastVisit: string;
+  avatarUrl: string;
+}

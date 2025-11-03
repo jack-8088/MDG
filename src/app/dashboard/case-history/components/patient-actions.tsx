@@ -25,10 +25,12 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import type { DoctorPatient } from '@/lib/types';
+import type { DoctorPatient, FirebasePatient } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { PlusCircle, Trash2, Edit } from 'lucide-react';
-
+import { addDoc, collection, doc, serverTimestamp, setDoc, deleteDoc } from 'firebase/firestore';
+import { useFirestore, useUser } from '@/firebase';
+import React, { useState } from 'react';
 
 type PatientActionsProps = {
     mode: 'add' | 'edit' | 'remove';
@@ -38,17 +40,43 @@ type PatientActionsProps = {
 
 export function PatientActions({ mode, children, patient }: PatientActionsProps) {
     const { toast } = useToast();
+    const firestore = useFirestore();
+    const { user } = useUser();
+    
+    const [name, setName] = useState(patient?.name || '');
+    const [lastVisit, setLastVisit] = useState(patient?.lastVisit || '');
 
-    const handleAction = () => {
-        let title = '';
-        if (mode === 'add') title = 'Patient Added';
-        if (mode === 'edit') title = 'Patient Updated';
-        if (mode === 'remove') title = 'Patient Removed';
+    const handleAction = async () => {
+        if (!user) {
+            toast({ variant: 'destructive', title: 'Error', description: 'You must be logged in to manage patients.' });
+            return;
+        }
 
-        toast({
-            title: title,
-            description: `The details for ${patient?.name || 'the new patient'} have been updated. (This is a demo)`,
-        });
+        const doctorPatientsCollection = collection(firestore, 'doctors', user.uid, 'patients');
+
+        try {
+            if (mode === 'add') {
+                const newPatient: FirebasePatient = {
+                    name,
+                    lastVisit,
+                    lastActivity: 'New Patient',
+                    avatarUrl: 'https://picsum.photos/seed/newpatient/200/200' // Placeholder
+                };
+                await addDoc(doctorPatientsCollection, newPatient);
+                toast({ title: 'Patient Added', description: `${name} has been added to your patient list.` });
+            } else if (mode === 'edit' && patient) {
+                const patientRef = doc(firestore, 'doctors', user.uid, 'patients', patient.id);
+                await setDoc(patientRef, { name, lastVisit }, { merge: true });
+                toast({ title: 'Patient Updated', description: `Details for ${name} have been updated.` });
+            } else if (mode === 'remove' && patient) {
+                const patientRef = doc(firestore, 'doctors', user.uid, 'patients', patient.id);
+                await deleteDoc(patientRef);
+                toast({ title: 'Patient Removed', description: `${patient.name} has been removed from your list.` });
+            }
+        } catch (error) {
+            console.error("Firestore error:", error);
+            toast({ variant: 'destructive', title: 'Error', description: 'An error occurred. Please try again.' });
+        }
     }
 
     if (mode === 'remove') {
@@ -91,11 +119,11 @@ export function PatientActions({ mode, children, patient }: PatientActionsProps)
                 <div className="grid gap-4 py-4">
                     <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="name" className="text-right">Name</Label>
-                        <Input id="name" defaultValue={patient?.name || ''} className="col-span-3" />
+                        <Input id="name" value={name} onChange={(e) => setName(e.target.value)} className="col-span-3" />
                     </div>
                     <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="lastVisit" className="text-right">Last Visit</Label>
-                        <Input id="lastVisit" type="date" defaultValue={patient?.lastVisit || ''} className="col-span-3" />
+                        <Input id="lastVisit" type="date" value={lastVisit} onChange={(e) => setLastVisit(e.target.value)} className="col-span-3" />
                     </div>
                 </div>
                 <DialogFooter>

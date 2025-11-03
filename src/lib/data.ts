@@ -1,4 +1,5 @@
 
+
 import type { Patient, Appointment, Remedy, CaseHistoryEntry, Doctor, Service, CommonDisease, DoctorPatient } from './types';
 import placeholderData from './placeholder-images.json';
 const { placeholderImages } = placeholderData;
@@ -245,7 +246,7 @@ export const commonDiseases: CommonDisease[] = [
     id: 'dis7',
     name: 'Asthma',
     symptoms: 'Wheezing, shortness of breath, chest tightness.',
-    imageUrl: "https://images.unsplash.com/photo-1631217872955-a22a27b14065?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhc3RobWElMjBpbmhhbGVyfGVufDB8fHx8MTc2MjE2MDQ0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+    imageUrl: placeholderImages.find(img => img.id === 'disease-asthma')?.imageUrl || '',
     imageHint: placeholderImages.find(img => img.id === 'disease-asthma')?.imageHint || '',
   },
   {
