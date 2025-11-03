@@ -1,3 +1,4 @@
+
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -17,6 +18,7 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import { useUser } from '@/firebase';
@@ -51,6 +53,13 @@ const useRole = () => {
 export function DashboardNav() {
   const pathname = usePathname();
   const role = useRole();
+  const { setOpenMobile, isMobile } = useSidebar();
+
+  const handleLinkClick = () => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  };
 
   const renderNav = (items: typeof navItems) => (
     <SidebarMenu>
@@ -63,6 +72,7 @@ export function DashboardNav() {
               isActive={isActive}
               tooltip={item.label}
               className={cn('font-semibold')}
+              onClick={handleLinkClick}
             >
               <Link href={item.href}>
                 <item.icon />
