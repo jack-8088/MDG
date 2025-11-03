@@ -2,7 +2,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Link from 'next/link';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -12,7 +12,7 @@ import { PatientActions } from './components/patient-actions';
 import { useCollection, useFirestore, useUser, useMemoFirebase } from '@/firebase';
 import type { DoctorPatient } from '@/lib/types';
 import { collection, query } from 'firebase/firestore';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { doctorPatients as initialDoctorPatients } from '@/lib/data';
 import { setDoc, doc } from 'firebase/firestore';
 import { Input } from '@/components/ui/input';
@@ -53,12 +53,80 @@ function SeedInitialData() {
 }
 
 
+function PatientTable({ title, patients, badgeVariant }: { title: string, patients: DoctorPatient[], badgeVariant: 'default' | 'secondary' | 'outline' | 'destructive' | null | undefined }) {
+    if (!patients || patients.length === 0) {
+        return (
+            <Card>
+                <CardHeader>
+                    <CardTitle>{title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-muted-foreground">No patients in this category.</p>
+                </CardContent>
+            </Card>
+        );
+    }
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>{title}</CardTitle>
+            </CardHeader>
+            <CardContent className="p-0">
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead className="w-[350px]">Patient</TableHead>
+                            <TableHead>Status</TableHead>
+                            <TableHead>Last Visit</TableHead>
+                            <TableHead className="text-right">Actions</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {patients.map((patient) => (
+                            <TableRow key={patient.id}>
+                                <TableCell>
+                                    <div className="flex items-center gap-4">
+                                        <Avatar className="h-10 w-10">
+                                            <AvatarImage src={patient.avatarUrl} alt={patient.name} />
+                                            <AvatarFallback>{patient.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                                        </Avatar>
+                                        <div className="font-medium">{patient.name}</div>
+                                    </div>
+                                </TableCell>
+                                <TableCell>
+                                    <Badge variant={badgeVariant}>
+                                        {patient.lastActivity}
+                                    </Badge>
+                                </TableCell>
+                                <TableCell>{patient.lastVisit}</TableCell>
+                                <TableCell className="text-right">
+                                   <div className="flex justify-end gap-2">
+                                     <Button variant="outline" size="sm" asChild>
+                                        <Link href={`/dashboard/case-history/${patient.id}`}>View History</Link>
+                                     </Button>
+                                     <PatientActions mode="edit" patient={patient}>
+                                        <Button variant="ghost" size="sm">Edit</Button>
+                                     </PatientActions>
+                                     <PatientActions mode="remove" patient={patient}>
+                                        <Button variant="destructive" size="sm">Remove</Button>
+                                      </PatientActions>
+                                   </div>
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            </CardContent>
+        </Card>
+    )
+}
+
 export default function CaseHistorySelectionPage() {
     const firestore = useFirestore();
     const { user } = useUser();
     const [searchTerm, setSearchTerm] = useState('');
 
-    // Memoize the query to prevent re-renders
     const doctorPatientsQuery = useMemoFirebase(() => {
         if (!user) return null;
         return query(collection(firestore, 'doctors', user.uid, 'patients'));
@@ -68,18 +136,26 @@ export default function CaseHistorySelectionPage() {
 
     const isDoctor = user?.email === 'evelyn.reed@example.com';
 
-    const filteredPatients = doctorPatients?.filter(patient => 
-        patient.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    const filteredPatients = useMemo(() => {
+        if (!doctorPatients) return [];
+        return doctorPatients.filter(patient => 
+            patient.name.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+    }, [doctorPatients, searchTerm]);
+
+    const newCases = useMemo(() => filteredPatients.filter(p => p.lastActivity === 'New'), [filteredPatients]);
+    const ongoingCases = useMemo(() => filteredPatients.filter(p => p.lastActivity === 'Ongoing'), [filteredPatients]);
+    const pastCases = useMemo(() => filteredPatients.filter(p => p.lastActivity === 'Past'), [filteredPatients]);
+    
 
     if (isLoading) {
         return <div>Loading patients...</div>
     }
 
   return (
-    <div>
+    <div className='space-y-6'>
         {isDoctor && <SeedInitialData />}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-center justify-between">
         <div>
             <h1 className="font-headline text-3xl font-bold tracking-tight">
             Manage Patients
@@ -96,7 +172,7 @@ export default function CaseHistorySelectionPage() {
         </PatientActions>
       </div>
 
-      <div className="mb-4 relative max-w-sm">
+      <div className="relative max-w-sm">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input 
             placeholder="Search by patient name..." 
@@ -106,54 +182,11 @@ export default function CaseHistorySelectionPage() {
         />
       </div>
 
-      <Card>
-        <CardContent className="p-0">
-            <Table>
-                <TableHeader>
-                    <TableRow>
-                        <TableHead className="w-[350px]">Patient</TableHead>
-                        <TableHead>Last Activity</TableHead>
-                        <TableHead>Last Visit</TableHead>
-                        <TableHead className="text-right">Actions</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {filteredPatients && filteredPatients.map((patient) => (
-                        <TableRow key={patient.id}>
-                            <TableCell>
-                                <div className="flex items-center gap-4">
-                                    <Avatar className="h-10 w-10">
-                                        <AvatarImage src={patient.avatarUrl} alt={patient.name} />
-                                        <AvatarFallback>{patient.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                                    </Avatar>
-                                    <div className="font-medium">{patient.name}</div>
-                                </div>
-                            </TableCell>
-                            <TableCell>
-                                <Badge variant={patient.lastActivity === 'New Case' ? 'default' : 'secondary'}>
-                                    {patient.lastActivity}
-                                </Badge>
-                            </TableCell>
-                            <TableCell>{patient.lastVisit}</TableCell>
-                            <TableCell className="text-right">
-                               <div className="flex justify-end gap-2">
-                                 <Button variant="outline" size="sm" asChild>
-                                    <Link href={`/dashboard/case-history/${patient.id}`}>View History</Link>
-                                 </Button>
-                                 <PatientActions mode="edit" patient={patient}>
-                                    <Button variant="ghost" size="sm">Edit</Button>
-                                 </PatientActions>
-                                 <PatientActions mode="remove" patient={patient}>
-                                    <Button variant="destructive" size="sm">Remove</Button>
-                                  </PatientActions>
-                               </div>
-                            </TableCell>
-                        </TableRow>
-                    ))}
-                </TableBody>
-            </Table>
-        </CardContent>
-      </Card>
+      <div className="space-y-8">
+          <PatientTable title="New Cases" patients={newCases} badgeVariant="default" />
+          <PatientTable title="Ongoing Cases" patients={ongoingCases} badgeVariant="secondary" />
+          <PatientTable title="Past Cases" patients={pastCases} badgeVariant="outline" />
+      </div>
     </div>
   );
 }

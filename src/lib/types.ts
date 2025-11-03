@@ -65,14 +65,14 @@ export type CommonDisease = {
 export type DoctorPatient = {
   id: string;
   name: string;
-  lastActivity: string;
+  lastActivity: 'New' | 'Ongoing' | 'Past';
   lastVisit: string;
   avatarUrl: string;
 };
 
 export type FirebasePatient = {
   name: string;
-  lastActivity: string;
+  lastActivity: 'New' | 'Ongoing' | 'Past';
   lastVisit: string;
   avatarUrl: string;
 }
