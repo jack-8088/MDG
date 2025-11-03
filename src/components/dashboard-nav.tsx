@@ -42,19 +42,17 @@ export function DashboardNav() {
         const isActive = pathname === item.href;
         return (
           <SidebarMenuItem key={item.label}>
-            <Link href={item.href} passHref legacyBehavior>
-              <SidebarMenuButton
-                asChild
-                isActive={isActive}
-                tooltip={item.label}
-                className={cn('font-semibold')}
-              >
-                <a>
-                  <item.icon />
-                  <span>{item.label}</span>
-                </a>
-              </SidebarMenuButton>
-            </Link>
+            <SidebarMenuButton
+              asChild
+              isActive={isActive}
+              tooltip={item.label}
+              className={cn('font-semibold')}
+            >
+              <Link href={item.href}>
+                <item.icon />
+                <span>{item.label}</span>
+              </Link>
+            </SidebarMenuButton>
           </SidebarMenuItem>
         );
       })}
