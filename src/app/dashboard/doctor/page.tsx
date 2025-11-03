@@ -30,7 +30,7 @@ export default function DoctorDashboard() {
   
   // In a real app, you would fetch doctor data based on the logged-in user's ID.
   // For this demo, we'll find the doctor from the mock data.
-  const doctor = doctors.find(d => d.name.includes(user?.email?.split('@')[0] || ''));
+  const doctor = doctors.find(d => d.name.toLowerCase().includes(user?.email?.split('@')[0] || ''));
 
 
   const upcomingAppointments = appointments.filter(
