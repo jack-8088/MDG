@@ -19,6 +19,8 @@ export const appointments: Appointment[] = [
     date: '2024-08-15',
     time: '10:00 AM',
     status: 'Upcoming',
+    patientName: 'Jane Doe',
+    patientId: '1',
   },
   {
     id: '2',
@@ -27,6 +29,8 @@ export const appointments: Appointment[] = [
     date: '2024-08-22',
     time: '02:30 PM',
     status: 'Upcoming',
+    patientName: 'John Smith',
+    patientId: '2',
   },
   {
     id: '3',
@@ -35,6 +39,8 @@ export const appointments: Appointment[] = [
     date: '2024-07-10',
     time: '11:00 AM',
     status: 'Past',
+    patientName: 'Jane Doe',
+    patientId: '1',
   },
   {
     id: '4',
@@ -43,6 +49,8 @@ export const appointments: Appointment[] = [
     date: '2024-06-18',
     time: '09:00 AM',
     status: 'Past',
+    patientName: 'Emily White',
+    patientId: '3',
   },
 ];
 
@@ -52,18 +60,28 @@ export const caseHistory: CaseHistoryEntry[] = [
     title: 'Initial Consultation',
     date: '2024-07-10',
     content: `Patient presents with a chief complaint of chronic migraines, occurring 2-3 times per week for the past 6 months. Pain is described as throbbing, localized to the right temple, and often accompanied by nausea and photophobia. Onset is typically in the late afternoon. Patient also reports intermittent insomnia and a general feeling of anxiety. Constitutional assessment reveals a tendency to feel cold, a preference for salty foods, and a history of seasonal allergies. Patient is a 34-year-old female, working as a graphic designer. High-stress job.`,
+    patientName: 'Jane Doe',
   },
   {
     id: 'ch2',
     title: 'First Follow-up',
     date: '2024-07-24',
     content: `Patient reports a slight decrease in the frequency of migraines to 1-2 times per week since starting the initial remedy. The intensity of the headaches remains the same. Sleep has improved slightly, with fewer nights of waking. Anxiety levels are still high, particularly around work deadlines. No new symptoms reported.`,
+    patientName: 'Jane Doe',
   },
   {
     id: 'ch3',
     title: 'Symptom Update: Acute Cold',
     date: '2024-08-01',
     content: `Patient developed an acute cold two days ago. Symptoms include a runny nose with clear, watery discharge, frequent sneezing, and a mild sore throat. Patient feels tired and chilly. No fever.`,
+    patientName: 'Jane Doe',
+  },
+  {
+    id: 'ch4',
+    title: 'New Patient: John Smith',
+    date: '2024-08-02',
+    content: `New patient consultation for chronic digestive issues. Reports bloating and gas after meals for the last year. Symptoms are worse with fatty foods.`,
+    patientName: 'John Smith',
   }
 ];
 
@@ -218,7 +236,7 @@ export const commonDiseases: CommonDisease[] = [
     id: 'dis7',
     name: 'Asthma',
     symptoms: 'Wheezing, shortness of breath, chest tightness.',
-    imageUrl: placeholderImages.find(img => img.id === 'disease-asthma')?.imageUrl || '',
+    imageUrl: "https://images.unsplash.com/photo-1631217872955-a22a27b14065?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhc3RobWElMjBpbmhhbGVyfGVufDB8fHx8MTc2MjE2MDQ0OXww&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: placeholderImages.find(img => img.id === 'disease-asthma')?.imageHint || '',
   },
   {
@@ -242,4 +260,12 @@ export const commonDiseases: CommonDisease[] = [
     imageUrl: placeholderImages.find(img => img.id === 'disease-digestion')?.imageUrl || '',
     imageHint: placeholderImages.find(img => img.id === 'disease-digestion')?.imageHint || '',
   },
+];
+
+
+export const doctorPatients = [
+  { id: '1', name: 'Jane Doe', lastActivity: 'Follow-up', lastVisit: '2024-07-24' },
+  { id: '2', name: 'John Smith', lastActivity: 'New Case', lastVisit: '2024-08-02' },
+  { id: '3', name: 'Emily White', lastActivity: 'Prescription Refill', lastVisit: '2024-06-18' },
+  { id: '4', name: 'Michael Brown', lastActivity: 'Initial Consultation', lastVisit: '2024-05-30' },
 ];

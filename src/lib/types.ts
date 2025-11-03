@@ -14,6 +14,8 @@ export type Appointment = {
   date: string;
   time: string;
   status: 'Upcoming' | 'Past' | 'Canceled';
+  patientName?: string;
+  patientId?: string;
 };
 
 export type Remedy = {
@@ -29,6 +31,7 @@ export type CaseHistoryEntry = {
   title: string;
   date: string;
   content: string;
+  patientName?: string;
 };
 
 export type Service = {

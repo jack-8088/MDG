@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Card,
   CardContent,
@@ -19,8 +21,22 @@ import { MessageSquare, TestTube2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { WellnessChart } from './components/wellness-chart';
+import { useUser } from '@/firebase';
+import DoctorDashboard from './doctor/page';
 
-export default function DashboardPage() {
+// A simple (and not very secure) way to check roles for the demo.
+// In a real app, this would be based on custom claims or a database lookup.
+const DEMO_DOCTOR_EMAIL = 'evelyn.reed@example.com';
+const useRole = () => {
+    const { user } = useUser();
+    if (user?.email === DEMO_DOCTOR_EMAIL) {
+        return 'doctor';
+    }
+    return 'patient';
+}
+
+
+function PatientDashboard() {
   const upcomingAppointments = appointments.filter(
     (a) => a.status === 'Upcoming'
   ).slice(0, 3);
@@ -108,4 +124,19 @@ export default function DashboardPage() {
 
     </div>
   );
+}
+
+export default function DashboardPage() {
+  const role = useRole();
+  const { isUserLoading } = useUser();
+
+  if (isUserLoading) {
+    return <div>Loading...</div>; // Or a proper skeleton loader
+  }
+  
+  if (role === 'doctor') {
+    return <DoctorDashboard />;
+  }
+
+  return <PatientDashboard />;
 }
