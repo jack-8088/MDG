@@ -61,6 +61,8 @@ export const caseHistory: CaseHistoryEntry[] = [
     date: '2024-07-10',
     content: `Patient presents with a chief complaint of chronic migraines, occurring 2-3 times per week for the past 6 months. Pain is described as throbbing, localized to the right temple, and often accompanied by nausea and photophobia. Onset is typically in the late afternoon. Patient also reports intermittent insomnia and a general feeling of anxiety. Constitutional assessment reveals a tendency to feel cold, a preference for salty foods, and a history of seasonal allergies. Patient is a 34-year-old female, working as a graphic designer. High-stress job.`,
     patientName: 'Jane Doe',
+    diagnosis: 'Chronic Migraine',
+    prescribedRemedies: [{ name: 'Belladonna', potency: '30C' }],
   },
   {
     id: 'ch2',
@@ -68,6 +70,8 @@ export const caseHistory: CaseHistoryEntry[] = [
     date: '2024-07-24',
     content: `Patient reports a slight decrease in the frequency of migraines to 1-2 times per week since starting the initial remedy. The intensity of the headaches remains the same. Sleep has improved slightly, with fewer nights of waking. Anxiety levels are still high, particularly around work deadlines. No new symptoms reported.`,
     patientName: 'Jane Doe',
+    diagnosis: 'Chronic Migraine (Improving)',
+    prescribedRemedies: [{ name: 'Natrum Muriaticum', potency: '200C' }],
   },
   {
     id: 'ch3',
@@ -75,6 +79,8 @@ export const caseHistory: CaseHistoryEntry[] = [
     date: '2024-08-01',
     content: `Patient developed an acute cold two days ago. Symptoms include a runny nose with clear, watery discharge, frequent sneezing, and a mild sore throat. Patient feels tired and chilly. No fever.`,
     patientName: 'Jane Doe',
+    diagnosis: 'Acute Coryza',
+    prescribedRemedies: [{ name: 'Aconite', potency: '30C' }],
   },
   {
     id: 'ch4',
@@ -82,6 +88,8 @@ export const caseHistory: CaseHistoryEntry[] = [
     date: '2024-08-02',
     content: `New patient consultation for chronic digestive issues. Reports bloating and gas after meals for the last year. Symptoms are worse with fatty foods.`,
     patientName: 'John Smith',
+    diagnosis: 'Chronic Dyspepsia',
+    prescribedRemedies: [{ name: 'Nux Vomica', potency: '30C' }],
   }
 ];
 

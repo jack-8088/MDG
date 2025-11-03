@@ -32,6 +32,8 @@ export type CaseHistoryEntry = {
   date: string;
   content: string;
   patientName?: string;
+  diagnosis?: string;
+  prescribedRemedies?: { name: string; potency: string }[];
 };
 
 export type Service = {
