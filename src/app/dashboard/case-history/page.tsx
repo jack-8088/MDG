@@ -7,14 +7,15 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Link from 'next/link';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { PlusCircle } from 'lucide-react';
+import { PlusCircle, Search } from 'lucide-react';
 import { PatientActions } from './components/patient-actions';
 import { useCollection, useFirestore, useUser, useMemoFirebase } from '@/firebase';
 import type { DoctorPatient } from '@/lib/types';
 import { collection, query } from 'firebase/firestore';
-import { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { doctorPatients as initialDoctorPatients } from '@/lib/data';
 import { setDoc, doc } from 'firebase/firestore';
+import { Input } from '@/components/ui/input';
 
 
 function SeedInitialData() {
@@ -55,6 +56,7 @@ function SeedInitialData() {
 export default function CaseHistorySelectionPage() {
     const firestore = useFirestore();
     const { user } = useUser();
+    const [searchTerm, setSearchTerm] = useState('');
 
     // Memoize the query to prevent re-renders
     const doctorPatientsQuery = useMemoFirebase(() => {
@@ -65,6 +67,10 @@ export default function CaseHistorySelectionPage() {
     const { data: doctorPatients, isLoading } = useCollection<DoctorPatient>(doctorPatientsQuery);
 
     const isDoctor = user?.email === 'evelyn.reed@example.com';
+
+    const filteredPatients = doctorPatients?.filter(patient => 
+        patient.name.toLowerCase().includes(searchTerm.toLowerCase())
+    );
 
     if (isLoading) {
         return <div>Loading patients...</div>
@@ -90,6 +96,16 @@ export default function CaseHistorySelectionPage() {
         </PatientActions>
       </div>
 
+      <div className="mb-4 relative max-w-sm">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Input 
+            placeholder="Search by patient name..." 
+            className="pl-10"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </div>
+
       <Card>
         <CardContent className="p-0">
             <Table>
@@ -102,7 +118,7 @@ export default function CaseHistorySelectionPage() {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {doctorPatients && doctorPatients.map((patient) => (
+                    {filteredPatients && filteredPatients.map((patient) => (
                         <TableRow key={patient.id}>
                             <TableCell>
                                 <div className="flex items-center gap-4">
