@@ -141,7 +141,7 @@ export default function HomePage() {
               src={doctorsBgImage.imageUrl}
               alt={doctorsBgImage.description}
               fill
-              className="object-cover object-center opacity-20"
+              className="object-cover object-center"
               data-ai-hint={doctorsBgImage.imageHint}
             />
           )}
@@ -406,3 +406,6 @@ export default function HomePage() {
     
 
 
+
+
+    
