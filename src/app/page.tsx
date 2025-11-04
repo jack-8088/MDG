@@ -221,19 +221,19 @@ export default function HomePage() {
                 {reviews.map((review) => (
                   <CarouselItem key={review.id} className="md:basis-1/2 lg:basis-1/3">
                     <div className="p-1 h-full">
-                      <Card className="flex flex-col h-full bg-green-800/50 border-green-700 text-white">
+                      <Card className="flex flex-col h-full bg-green-100 border-green-200 text-green-900">
                         <CardHeader className="flex-row gap-4 items-center">
                           <Avatar className="h-14 w-14">
                             <AvatarImage src={review.avatarUrl} alt={review.name} />
                             <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
                           </Avatar>
                           <div>
-                            <CardTitle className="text-lg font-semibold">{review.name}</CardTitle>
+                            <CardTitle className="text-lg font-semibold text-green-950">{review.name}</CardTitle>
                             <StarRating rating={review.rating} />
                           </div>
                         </CardHeader>
                         <CardContent className="flex-grow">
-                          <p className="text-white/80 text-sm italic">"{review.review}"</p>
+                          <p className="text-green-800/90 text-sm italic">"{review.review}"</p>
                         </CardContent>
                       </Card>
                     </div>
@@ -363,7 +363,7 @@ export default function HomePage() {
               </div>
               <div className="rounded-lg overflow-hidden aspect-video">
                 <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!m12!1m3!1d3770.83541780518!2d72.82786981490108!3d19.07094098709056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c911145f32b7%3A0x15a7824855845239!2sLandmark%20District%20sport%20club!5e0!3m2!1sen!2sin!4v1628085185934!5m2!1sen!2sin"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.83541780518!2d72.82786981490108!3d19.07094098709056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c911145f32b7%3A0x15a7824855845239!2sLandmark%20District%20sport%20club!5e0!3m2!1sen!2sin!4v1628085185934!5m2!1sen!2sin"
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
