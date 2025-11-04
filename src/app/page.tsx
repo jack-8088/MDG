@@ -152,7 +152,7 @@ export default function HomePage() {
                   </div>
                   <CardHeader>
                     <CardTitle className="font-headline">{doctor.name}</CardTitle>
-                    <CardDescription>{doctor.specialty}</CardDescription>
+                    <CardDescription className="italic">{doctor.specialty}</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground px-4">"{doctor.bio}"</p>
