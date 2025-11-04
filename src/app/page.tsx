@@ -79,7 +79,7 @@ export default function HomePage() {
             />
           }
           <div className="absolute inset-0 bg-black/50" />
-          <div className="relative container px-4 md:px-6 z-10 flex flex-col items-center">
+          <div className="relative container mx-auto px-4 md:px-6 z-10 flex flex-col items-center">
             <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter">
               Holistic Health, Modern Care
             </h1>
@@ -387,5 +387,7 @@ export default function HomePage() {
   );
 }
 
+
+    
 
     
