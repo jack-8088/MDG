@@ -23,6 +23,7 @@ import { DiseaseDetailDialog } from '@/components/disease-detail-dialog';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { StarRating } from '@/components/ui/star-rating';
 import Autoplay from "embla-carousel-autoplay"
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const { placeholderImages } = placeholderData;
 
@@ -58,7 +59,8 @@ export default function HomePage() {
             <Link href="#book" className="hover:text-primary transition-colors">Book Now</Link>
             <Link href="#contact" className="hover:text-primary transition-colors">Contact</Link>
           </nav>
-          <div className="flex items-center ml-auto">
+          <div className="flex items-center ml-auto gap-2">
+            <ThemeToggle />
             <Button asChild>
                 <Link href="/login">Login</Link>
             </Button>
@@ -105,7 +107,7 @@ export default function HomePage() {
             />
           )}
           <div className="relative container mx-auto px-4 md:px-6">
-            <div className="text-center mb-12">
+            <div className="text-center mb-12 max-w-2xl mx-auto">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Services</h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
                 Comprehensive care tailored to your individual needs, from diagnosis to recovery.
@@ -134,13 +136,13 @@ export default function HomePage() {
 
         <section id="doctors" className="py-12 md:py-24 bg-secondary">
           <div className="container mx-auto px-4 md:px-6 flex flex-col items-center">
-            <div className="text-center mb-12">
+            <div className="text-center mb-12 max-w-2xl mx-auto">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Meet Our Doctors</h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
                 Our team of experienced and compassionate practitioners is here to guide you on your path to wellness.
               </p>
             </div>
-            <div className="grid gap-8 md:grid-cols-2 max-w-4xl w-full">
+            <div className="grid gap-8 md:grid-cols-2 max-w-4xl w-full mx-auto">
               {doctors.map((doctor) => (
                 <Card key={doctor.id} className="overflow-hidden text-center">
                   <div className="bg-primary/20 h-32" />
@@ -165,7 +167,7 @@ export default function HomePage() {
         
         <section id="diseases" className="py-12 md:py-24 bg-blue-900 text-white">
           <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center mb-12">
+            <div className="text-center mb-12 max-w-2xl mx-auto">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Common Conditions We Address</h2>
               <p className="text-white/80 mt-2 max-w-xl mx-auto">
                 Homeopathy can provide relief for a wide range of acute and chronic conditions.
@@ -201,7 +203,7 @@ export default function HomePage() {
         
         <section id="testimonials" className="py-12 md:py-24 bg-green-900 text-white">
           <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center mb-12">
+            <div className="text-center mb-12 max-w-2xl mx-auto">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">What Our Patients Say</h2>
               <p className="text-white/80 mt-2 max-w-xl mx-auto">
                 Real stories from people who have found health and healing with us.
@@ -248,7 +250,7 @@ export default function HomePage() {
 
         <section id="book" className="py-12 md:py-24 bg-primary/10">
           <div className="container mx-auto px-4 md:px-6 flex flex-col items-center">
-            <div className="text-center mb-12">
+            <div className="text-center mb-12 max-w-2xl mx-auto">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Book an Appointment</h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
                 Take the first step towards better health. Fill out the form below to request an appointment.
@@ -324,7 +326,7 @@ export default function HomePage() {
 
         <section id="contact" className="py-12 md:py-24 bg-secondary">
           <div className="container mx-auto px-4 md:px-6 flex flex-col items-center">
-            <div className="text-center mb-12">
+            <div className="text-center mb-12 max-w-2xl mx-auto">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Contact & Location</h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
                 We're here to help. Reach out to us or visit our clinic.
