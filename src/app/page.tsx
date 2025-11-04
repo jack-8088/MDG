@@ -199,11 +199,11 @@ export default function HomePage() {
           </div>
         </section>
         
-        <section id="testimonials" className="py-12 md:py-24">
+        <section id="testimonials" className="py-12 md:py-24 bg-green-900 text-white">
           <div className="container mx-auto px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">What Our Patients Say</h2>
-              <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
+              <p className="text-white/80 mt-2 max-w-xl mx-auto">
                 Real stories from people who have found health and healing with us.
               </p>
             </div>
@@ -221,7 +221,7 @@ export default function HomePage() {
                 {reviews.map((review) => (
                   <CarouselItem key={review.id} className="md:basis-1/2 lg:basis-1/3">
                     <div className="p-1 h-full">
-                      <Card className="flex flex-col h-full">
+                      <Card className="flex flex-col h-full bg-green-800/50 border-green-700 text-white">
                         <CardHeader className="flex-row gap-4 items-center">
                           <Avatar className="h-14 w-14">
                             <AvatarImage src={review.avatarUrl} alt={review.name} />
@@ -233,15 +233,15 @@ export default function HomePage() {
                           </div>
                         </CardHeader>
                         <CardContent className="flex-grow">
-                          <p className="text-muted-foreground text-sm italic">"{review.review}"</p>
+                          <p className="text-white/80 text-sm italic">"{review.review}"</p>
                         </CardContent>
                       </Card>
                     </div>
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselPrevious className="hidden sm:flex" />
-              <CarouselNext className="hidden sm:flex" />
+              <CarouselPrevious className="hidden sm:flex text-white border-white/50 hover:bg-white/20 hover:text-white" />
+              <CarouselNext className="hidden sm:flex text-white border-white/50 hover:bg-white/20 hover:text-white" />
             </Carousel>
           </div>
         </section>
@@ -387,3 +387,5 @@ export default function HomePage() {
   );
 }
 
+
+    

@@ -29,9 +29,11 @@ export function StarRating({ rating, totalStars = 5, className, starClassName }:
           </div>
         </div>
       )}
-      {[...Array(emptyStars)].map((_, i) => (
-        <Star key={`empty-${i}`} className={cn('h-5 w-5 text-yellow-200', starClassName)} />
+      {emptyStars > 0 && [...Array(emptyStars)].map((_, i) => (
+        <Star key={`empty-${i}`} className={cn('h-5 w-5 text-yellow-200/50', starClassName)} />
       ))}
     </div>
   );
 }
+
+    
