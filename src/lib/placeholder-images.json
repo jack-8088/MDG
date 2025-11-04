@@ -13,6 +13,12 @@
       "imageHint": "doctor stethoscope"
     },
     {
+      "id": "doctor-background",
+      "description": "A clean, modern, and professional-looking medical clinic waiting room.",
+      "imageUrl": "https://images.unsplash.com/photo-1556742512-1f480def2849?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtZWRpY2FsJTIwb2ZmaWNlfGVufDB8fHx8MTc2MjQwNTQ3OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical office"
+    },
+    {
       "id": "login-background",
       "description": "Abstract blue and purple background representing technology and health.",
       "imageUrl": "https://images.unsplash.com/photo-1597773150796-e5c14ebecbf5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGJsdWV8ZW58MHx8fHwxNzYxOTY5NTg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -123,7 +129,7 @@
     {
       "id": "disease-eczema",
       "description": "Close-up of dry, irritated skin.",
-      "imageUrl": "https://images.unsplash.com/photo-1606501190025-f3ad6d3ea6ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkcnklMjBza2lufGVufDB8fHx8MTc2MjA3ODcxOXww&ixlibrb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1606501190025-f3ad6d3ea6ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkcnklMjBza2lufGVufDB8fHx8MTc2MjA3ODcxOXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "dry skin"
     },
     {

@@ -30,6 +30,7 @@ const { placeholderImages } = placeholderData;
 export default function HomePage() {
   const heroImage = placeholderImages.find(p => p.id === 'home-hero');
   const servicesBgImage = placeholderImages.find(p => p.id === 'services-background');
+  const doctorsBgImage = placeholderImages.find(p => p.id === 'doctor-background');
   const [date, setDate] = useState<Date>();
   const [attachment, setAttachment] = useState<File | null>(null);
 
@@ -134,8 +135,18 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="doctors" className="py-12 md:py-24 bg-secondary">
-          <div className="container mx-auto px-4 md:px-6 flex flex-col items-center">
+        <section id="doctors" className="relative py-12 md:py-24">
+          {doctorsBgImage && (
+            <Image
+              src={doctorsBgImage.imageUrl}
+              alt={doctorsBgImage.description}
+              fill
+              className="object-cover object-center"
+              data-ai-hint={doctorsBgImage.imageHint}
+            />
+          )}
+          <div className="absolute inset-0 bg-background/80" />
+          <div className="relative container mx-auto px-4 md:px-6 flex flex-col items-center">
             <div className="text-center mb-12 max-w-2xl mx-auto">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Meet Our Doctors</h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
@@ -144,7 +155,7 @@ export default function HomePage() {
             </div>
             <div className="grid gap-8 md:grid-cols-2 max-w-4xl w-full mx-auto">
               {doctors.map((doctor) => (
-                <Card key={doctor.id} className="overflow-hidden text-center">
+                <Card key={doctor.id} className="overflow-hidden text-center bg-background/90">
                   <div className="bg-primary/20 h-32" />
                   <div className="flex justify-center -mt-16">
                     <Avatar className="h-32 w-32 border-4 border-background">
@@ -393,3 +404,4 @@ export default function HomePage() {
     
 
     
+
