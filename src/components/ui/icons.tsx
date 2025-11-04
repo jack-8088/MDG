@@ -1,5 +1,5 @@
 import type { SVGProps } from "react";
-import { Calendar, Stethoscope, Pill, HeartPulse, Microscope, MapPin, Phone, Mail } from "lucide-react";
+import { Calendar, Stethoscope, Pill, HeartPulse, Microscope, MapPin, Phone, Mail, Paperclip } from "lucide-react";
 
 export const Icons = {
   logo: (props: SVGProps<SVGSVGElement>) => (
@@ -26,6 +26,7 @@ export const Icons = {
   mapPin: MapPin,
   phone: Phone,
   mail: Mail,
+  paperclip: Paperclip,
 };
 
     

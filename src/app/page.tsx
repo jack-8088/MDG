@@ -5,7 +5,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Stethoscope, Pill, HeartPulse, Microscope, Calendar as CalendarIcon, MapPin, Phone, Mail } from 'lucide-react';
+import { Stethoscope, Pill, HeartPulse, Microscope, Calendar as CalendarIcon, MapPin, Phone, Mail, Paperclip } from 'lucide-react';
 import { doctors, services, commonDiseases, reviews } from '@/lib/data';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -30,6 +30,13 @@ export default function HomePage() {
   const heroImage = placeholderImages.find(p => p.id === 'home-hero');
   const servicesBgImage = placeholderImages.find(p => p.id === 'services-background');
   const [date, setDate] = useState<Date>();
+  const [attachment, setAttachment] = useState<File | null>(null);
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files) {
+      setAttachment(event.target.files[0]);
+    }
+  };
   
   const carouselPlugin = React.useRef(
     Autoplay({ delay: 3000, stopOnInteraction: true })
@@ -291,6 +298,21 @@ export default function HomePage() {
                              <Label htmlFor="message">Reason for Appointment</Label>
                              <Textarea id="message" placeholder="Briefly describe your symptoms or health concerns..." />
                         </div>
+                        <div className="space-y-2 md:col-span-2">
+                            <Label htmlFor="attachment">Attach Media (Photo/Video)</Label>
+                            <div className="flex items-center gap-2">
+                                <Button asChild variant="outline" className="flex-shrink-0">
+                                    <label htmlFor="file-upload" className="cursor-pointer">
+                                        <Paperclip className="mr-2 h-4 w-4" />
+                                        Choose File
+                                    </label>
+                                </Button>
+                                <Input id="file-upload" type="file" className="hidden" onChange={handleFileChange} accept="image/*,video/*" />
+                                <span className="text-sm text-muted-foreground truncate flex-grow">
+                                    {attachment ? attachment.name : 'No file chosen...'}
+                                </span>
+                            </div>
+                        </div>
                          <div className="md:col-span-2 text-right">
                              <Button type="submit" size="lg">Request Appointment</Button>
                          </div>
@@ -364,3 +386,4 @@ export default function HomePage() {
     </div>
   );
 }
+
