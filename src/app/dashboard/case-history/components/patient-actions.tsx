@@ -47,8 +47,8 @@ export function PatientActions({ mode, children, patient }: PatientActionsProps)
     const [lastVisit, setLastVisit] = useState(patient?.lastVisit || '');
 
     const handleAction = async () => {
-        if (!user) {
-            toast({ variant: 'destructive', title: 'Error', description: 'You must be logged in to manage patients.' });
+        if (!user || !firestore) {
+            toast({ variant: 'destructive', title: 'Error', description: 'You must be logged in and Firestore must be available.' });
             return;
         }
 
@@ -56,11 +56,11 @@ export function PatientActions({ mode, children, patient }: PatientActionsProps)
 
         try {
             if (mode === 'add') {
-                const newPatient: FirebasePatient = {
+                const newPatient: Omit<FirebasePatient, 'id'> = {
                     name,
                     lastVisit,
-                    lastActivity: 'New Patient',
-                    avatarUrl: 'https://picsum.photos/seed/newpatient/200/200' // Placeholder
+                    lastActivity: 'New',
+                    avatarUrl: `https://picsum.photos/seed/${name.replace(/\s/g, '')}/200/200`
                 };
                 await addDoc(doctorPatientsCollection, newPatient);
                 toast({ title: 'Patient Added', description: `${name} has been added to your patient list.` });
@@ -73,9 +73,9 @@ export function PatientActions({ mode, children, patient }: PatientActionsProps)
                 await deleteDoc(patientRef);
                 toast({ title: 'Patient Removed', description: `${patient.name} has been removed from your list.` });
             }
-        } catch (error) {
+        } catch (error: any) {
             console.error("Firestore error:", error);
-            toast({ variant: 'destructive', title: 'Error', description: 'An error occurred. Please try again.' });
+            toast({ variant: 'destructive', title: 'Error', description: error.message || 'An error occurred. Please try again.' });
         }
     }
 

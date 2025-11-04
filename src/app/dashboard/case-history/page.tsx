@@ -23,11 +23,11 @@ function SeedInitialData() {
     const { user } = useUser();
   
     useEffect(() => {
-      if (user) {
+      if (user && firestore) {
         const seedData = async () => {
+          console.log(`Seeding data for doctor: ${user.uid}`);
           const doctorPatientsCollection = collection(firestore, 'doctors', user.uid, 'patients');
           for (const patient of initialDoctorPatients) {
-            // Use patient id if available, otherwise Firestore will generate one
             const patientRef = doc(doctorPatientsCollection, patient.id);
             try {
               await setDoc(patientRef, {
@@ -35,16 +35,17 @@ function SeedInitialData() {
                   lastActivity: patient.lastActivity,
                   lastVisit: patient.lastVisit,
                   avatarUrl: patient.avatarUrl
-              });
+              }, { merge: true }); // Use merge to avoid overwriting existing data unnecessarily
             } catch (error) {
               console.error("Error seeding patient data:", error);
             }
           }
         };
-        // This is a simple seeding strategy. In a real app you might want this to be more robust,
-        // e.g., checking if data already exists to prevent overwriting.
-        // For this demo, we'll just run it once on mount if the user is a doctor.
-        seedData();
+       
+        const isDoctor = user?.email === 'evelyn.reed@example.com';
+        if (isDoctor) {
+            seedData();
+        }
       }
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [user, firestore]);
@@ -128,7 +129,7 @@ export default function CaseHistorySelectionPage() {
     const [searchTerm, setSearchTerm] = useState('');
 
     const doctorPatientsQuery = useMemoFirebase(() => {
-        if (!user) return null;
+        if (!user || !firestore) return null;
         return query(collection(firestore, 'doctors', user.uid, 'patients'));
     }, [firestore, user]);
 

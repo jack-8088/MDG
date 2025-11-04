@@ -72,6 +72,7 @@ export type DoctorPatient = {
 };
 
 export type FirebasePatient = {
+  id: string;
   name: string;
   lastActivity: 'New' | 'Ongoing' | 'Past';
   lastVisit: string;
