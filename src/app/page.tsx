@@ -24,7 +24,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { StarRating } from '@/components/ui/star-rating';
 import Autoplay from "embla-carousel-autoplay"
 import { ThemeToggle } from '@/components/theme-toggle';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 
 const { placeholderImages } = placeholderData;
 
@@ -78,6 +78,12 @@ export default function HomePage() {
                         </Button>
                     </SheetTrigger>
                     <SheetContent side="right">
+                        <SheetHeader>
+                            <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+                            <SheetDescription className="sr-only">
+                                Main navigation links for the M.D.G Multi-Speciality website.
+                            </SheetDescription>
+                        </SheetHeader>
                         <div className="flex flex-col gap-4 p-6">
                            {navLinks.map(link => (
                                 <Link key={link.href} href={link.href} className="font-medium hover:text-primary transition-colors">{link.label}</Link>
@@ -164,7 +170,7 @@ export default function HomePage() {
         </section>
 
         <section id="doctors" className="relative py-12 md:py-24">
-          <div className="absolute inset-0 bg-background/80" />
+            <div className="absolute inset-0 bg-background/80 z-0" />
             {doctorsBgImage && (
               <Image
                 src={doctorsBgImage.imageUrl}
