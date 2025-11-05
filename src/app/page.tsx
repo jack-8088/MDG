@@ -77,7 +77,7 @@ export default function HomePage() {
                             <span className="sr-only">Open navigation menu</span>
                         </Button>
                     </SheetTrigger>
-                    <SheetContent side="right">
+                    <SheetContent side="bottom">
                         <SheetHeader>
                             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                             <SheetDescription className="sr-only">
