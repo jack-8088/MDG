@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/firebase";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
 import { useToast } from "@/hooks/use-toast";
 import React, { useEffect, useState } from "react";
 import { useUser } from "@/firebase";
@@ -69,6 +69,31 @@ export function LoginForm() {
     }
   };
 
+  const handlePasswordReset = async () => {
+    if (!email) {
+      toast({
+        variant: "destructive",
+        title: "Email Required",
+        description: "Please enter your email address to reset your password.",
+      });
+      return;
+    }
+    try {
+      await sendPasswordResetEmail(auth, email);
+      toast({
+        title: "Password Reset Email Sent",
+        description: "Check your inbox for a link to reset your password.",
+      });
+    } catch (error: any) {
+      console.error("Password reset failed:", error);
+      toast({
+        variant: "destructive",
+        title: "Password Reset Failed",
+        description: error.message || "Could not send password reset email. Please try again.",
+      });
+    }
+  };
+
   useEffect(() => {
     if (!isUserLoading && user) {
       toast({
@@ -117,8 +142,9 @@ export function LoginForm() {
           <Button type="submit" className="w-full font-bold" disabled={isUserLoading}>
             {isUserLoading ? 'Signing In...' : 'Sign In'}
           </Button>
-           <div className="text-xs text-center text-muted-foreground">
-            <a href="#" className="underline">Forgot password?</a>
+           <div className="text-xs text-center text-muted-foreground flex justify-between w-full">
+            <button type="button" onClick={handlePasswordReset} className="underline">Forgot password?</button>
+            <a href="#" className="underline">Request Access</a>
           </div>
 
           <div className="w-full space-y-3 pt-2">
