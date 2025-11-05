@@ -5,7 +5,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Stethoscope, Pill, HeartPulse, Microscope, Calendar as CalendarIcon, MapPin, Phone, Mail, Paperclip } from 'lucide-react';
+import { Stethoscope, Pill, HeartPulse, Microscope, Calendar as CalendarIcon, MapPin, Phone, Mail, Paperclip, Menu } from 'lucide-react';
 import { doctors, services, commonDiseases, reviews } from '@/lib/data';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -24,6 +24,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { StarRating } from '@/components/ui/star-rating';
 import Autoplay from "embla-carousel-autoplay"
 import { ThemeToggle } from '@/components/theme-toggle';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const { placeholderImages } = placeholderData;
 
@@ -44,6 +45,15 @@ export default function HomePage() {
     Autoplay({ delay: 3000, stopOnInteraction: true })
   )
 
+  const navLinks = [
+    { href: "#services", label: "Services" },
+    { href: "#doctors", label: "Doctors" },
+    { href: "#diseases", label: "Common Diseases" },
+    { href: "#testimonials", label: "Testimonials" },
+    { href: "#book", label: "Book Now" },
+    { href: "#contact", label: "Contact" },
+  ];
+
   return (
     <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
@@ -53,16 +63,34 @@ export default function HomePage() {
             <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi-Speciality</span>
           </Link>
           <nav className="hidden items-center gap-4 text-sm font-medium md:flex lg:gap-6">
-            <Link href="#services" className="hover:text-primary transition-colors">Services</Link>
-            <Link href="#doctors" className="hover:text-primary transition-colors">Doctors</Link>
-            <Link href="#diseases" className="hover:text-primary transition-colors">Common Diseases</Link>
-            <Link href="#testimonials" className="hover:text-primary transition-colors">Testimonials</Link>
-            <Link href="#book" className="hover:text-primary transition-colors">Book Now</Link>
-            <Link href="#contact" className="hover:text-primary transition-colors">Contact</Link>
+            {navLinks.map(link => (
+                <Link key={link.href} href={link.href} className="hover:text-primary transition-colors">{link.label}</Link>
+            ))}
           </nav>
           <div className="flex items-center ml-auto gap-2">
             <ThemeToggle />
-            <Button asChild>
+             <div className="md:hidden">
+                <Sheet>
+                    <SheetTrigger asChild>
+                        <Button variant="outline" size="icon">
+                            <Menu className="h-5 w-5" />
+                            <span className="sr-only">Open navigation menu</span>
+                        </Button>
+                    </SheetTrigger>
+                    <SheetContent side="right">
+                        <div className="flex flex-col gap-4 p-6">
+                           {navLinks.map(link => (
+                                <Link key={link.href} href={link.href} className="font-medium hover:text-primary transition-colors">{link.label}</Link>
+                           ))}
+                           <hr className="my-2" />
+                           <Button asChild>
+                               <Link href="/login">Login</Link>
+                           </Button>
+                        </div>
+                    </SheetContent>
+                </Sheet>
+            </div>
+            <Button asChild className="hidden md:flex">
                 <Link href="/login">Login</Link>
             </Button>
           </div>
@@ -136,16 +164,16 @@ export default function HomePage() {
         </section>
 
         <section id="doctors" className="relative py-12 md:py-24">
-          {doctorsBgImage && (
-            <Image
-              src={doctorsBgImage.imageUrl}
-              alt={doctorsBgImage.description}
-              fill
-              className="object-cover object-center"
-              data-ai-hint={doctorsBgImage.imageHint}
-            />
-          )}
           <div className="absolute inset-0 bg-background/80" />
+            {doctorsBgImage && (
+              <Image
+                src={doctorsBgImage.imageUrl}
+                alt={doctorsBgImage.description}
+                fill
+                className="object-cover object-center opacity-10"
+                data-ai-hint={doctorsBgImage.imageHint}
+              />
+            )}
           <div className="relative container mx-auto px-4 md:px-6 flex flex-col items-center">
             <div className="text-center mb-12 max-w-2xl mx-auto">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Meet Our Doctors</h2>
@@ -407,5 +435,7 @@ export default function HomePage() {
 
 
 
+
+    
 
     
