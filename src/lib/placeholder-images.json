@@ -45,8 +45,8 @@
     {
       "id": "doctor-avatar-2",
       "description": "Avatar for Dr. Deepesh Gautam Gholap",
-      "imageUrl": "https://images.unsplash.com/photo-1723847821662-1e6ecc4d4df3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYW4lMjBkb2N0b3J8ZW58MHx8fHwxNzYyMDEzMjA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "man doctor"
+      "imageUrl": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYW4lMjBkb2N0b3J8ZW58MHx8fHwxNzYyMDEzMjA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "male doctor"
     },
     {
       "id": "doctor-avatar-3",
@@ -159,7 +159,7 @@
     {
       "id": "disease-digestion",
       "description": "Illustration of the digestive system.",
-      "imageUrl": "https://images.unsplash.com/photo-1715529134960-b49e99668dcc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkaWdlc3RpdmUlMjBzeXN0ZW18ZW58MHx8fHwxNzYyMDc4NzE5fDA&ixlibrb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1715529134960-b49e99668dcc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkaWdlc3RpdmUlMjBzeXN0ZW18ZW58MHx8fHwxNzYyMDc4NzE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "digestive system"
     }
   ]
