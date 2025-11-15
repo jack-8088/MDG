@@ -186,19 +186,13 @@ export default function HomePage() {
             </div>
             <div className="max-w-4xl w-full mx-auto">
               {doctors.map((doctor) => (
-                <Card key={doctor.id} className="overflow-hidden bg-green-100/30 dark:bg-green-900/30 md:flex md:items-center">
-                  <div className="md:w-1/3 flex justify-center p-6">
-                    <Avatar className="h-40 w-40 border-4 border-primary/20">
-                       <AvatarImage src={doctor.avatarUrl} alt={doctor.name} />
-                       <AvatarFallback>{doctor.name.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                  </div>
-                  <div className="md:w-2/3">
-                    <CardHeader className="text-center md:text-left">
+                <Card key={doctor.id} className="overflow-hidden bg-green-100/30 dark:bg-green-900/30">
+                  <div className="p-6 text-center">
+                    <CardHeader>
                       <CardTitle className="font-headline">{doctor.name}</CardTitle>
                       <CardDescription className="italic">{doctor.specialty}</CardDescription>
                     </CardHeader>
-                    <CardContent className="text-center md:text-left">
+                    <CardContent>
                       <p className="text-sm text-muted-foreground">"{doctor.bio}"</p>
                     </CardContent>
                   </div>
@@ -443,6 +437,7 @@ export default function HomePage() {
     
 
     
+
 
 
 
