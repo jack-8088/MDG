@@ -31,7 +31,6 @@ const { placeholderImages } = placeholderData;
 export default function HomePage() {
   const heroImage = placeholderImages.find(p => p.id === 'home-hero');
   const servicesBgImage = placeholderImages.find(p => p.id === 'services-background');
-  const doctorsBgImage = placeholderImages.find(p => p.id === 'doctor-background');
   const [date, setDate] = useState<Date>();
   const [attachment, setAttachment] = useState<File | null>(null);
 
@@ -170,13 +169,13 @@ export default function HomePage() {
         </section>
 
         <section id="doctors" className="relative py-12 md:py-24">
-            {doctorsBgImage && (
+            {servicesBgImage && (
               <Image
-                src={doctorsBgImage.imageUrl}
-                alt={doctorsBgImage.description}
+                src={servicesBgImage.imageUrl}
+                alt={servicesBgImage.description}
                 fill
                 className="object-cover object-center opacity-10"
-                data-ai-hint={doctorsBgImage.imageHint}
+                data-ai-hint={servicesBgImage.imageHint}
               />
             )}
              <div className="absolute inset-0 bg-background/80 z-0" />
@@ -189,7 +188,7 @@ export default function HomePage() {
             </div>
             <div className="max-w-4xl w-full mx-auto">
               {doctors.map((doctor) => (
-                <Card key={doctor.id} className="overflow-hidden bg-background/90 md:flex md:items-center">
+                <Card key={doctor.id} className="overflow-hidden bg-card/90 md:flex md:items-center">
                   <div className="md:w-1/3 flex justify-center p-6">
                     <Avatar className="h-40 w-40 border-4 border-primary/20">
                        <AvatarImage src={doctor.avatarUrl} alt={doctor.name} />
@@ -446,4 +445,5 @@ export default function HomePage() {
     
 
     
+
 
