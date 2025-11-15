@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
@@ -21,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn('font-body antialiased', inter.variable, playfairDisplay.variable)}>
+      <body className={cn('font-body antialiased', inter.variable, playfairDisplay.variable)} suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
