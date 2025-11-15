@@ -186,10 +186,13 @@ export default function HomePage() {
             </div>
             <div className="max-w-4xl w-full mx-auto">
               {doctors.map((doctor) => (
-                <Card key={doctor.id} className="overflow-hidden bg-green-100/30 dark:bg-green-900/30">
-                  <div className="p-6 text-center">
+                <Card key={doctor.id} className="overflow-hidden bg-green-100/30 dark:bg-green-900/30 md:flex md:items-center">
+                  <div className="p-6 text-center md:text-left md:flex-1">
                     <CardHeader>
-                      <CardTitle className="font-headline">{doctor.name}</CardTitle>
+                      <CardTitle className="font-headline flex items-center justify-center md:justify-start gap-2">
+                        <Stethoscope className="h-8 w-8 text-primary" />
+                        {doctor.name}
+                      </CardTitle>
                       <CardDescription className="italic">{doctor.specialty}</CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -437,6 +440,7 @@ export default function HomePage() {
     
 
     
+
 
 
 
