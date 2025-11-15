@@ -9,7 +9,7 @@
     {
       "id": "services-background",
       "description": "A doctor listening to a patient's heartbeat with a stethoscope.",
-      "imageUrl": "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkb2N0b3J8ZW58MHx8fHwxNzYyMDg1MDIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdGV0aG9zY29wZXxlbnwwfHx8fDE3NjIwODUwMjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "doctor stethoscope"
     },
     {
@@ -105,37 +105,37 @@
     {
       "id": "disease-common-cold",
       "description": "Person sneezing into a tissue.",
-      "imageUrl": "https://images.unsplash.com/photo-1609561515902-49454a35de15?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBzbmVlemluZ3xlbnwwfHx8fDE3NjIwMTM4MDB8MA&ixlibrb-4.1.0&q=80&w=1080",
-      "imageHint": "person sneezing"
+      "imageUrl": "https://images.unsplash.com/photo-1623381622378-6f14815a1376?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzbGVlcCUyMHRpc3N1ZXxlbnwwfHx8fDE3NjIyNDA3MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sleep tissue"
     },
     {
       "id": "disease-flu",
       "description": "Person in bed with a thermometer.",
-      "imageUrl": "https://images.unsplash.com/photo-1556750524-9087961bb5a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzaWNrJTIwYmVkfGVufDB8fHx8MTc2MjA3ODcxOXww&ixlibrb-4.1.0&q=80&w=1080",
-      "imageHint": "sick bed"
+      "imageUrl": "https://images.unsplash.com/photo-1628348068343-9113998abe12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzaWNrJTIwcGVyc29ufGVufDB8fHx8MTc2MjI0MDcxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sick person"
     },
     {
       "id": "disease-allergies",
       "description": "Field of flowers representing pollen allergies.",
-      "imageUrl": "https://images.unsplash.com/photo-1652390711804-52ee757bece1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cG9sbGVuJTIwZmxvd2Vyc3xlbnwwfHx8fDE3NjIwNzg3MTl8MA&ixlibrb-4.1.0&q=80&w=1080",
-      "imageHint": "pollen flowers"
+      "imageUrl": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYWlzeSUyMGZpZWxkfGVufDB8fHx8MTc2MjI0MDcxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "daisy field"
     },
     {
       "id": "disease-headache",
       "description": "Person holding their head in pain.",
-      "imageUrl": "https://images.unsplash.com/photo-1513447269-5b4e55e75bb8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZWFkYWNoZSUyMHBhaW58ZW58MHx8fHwxNzYyMDc4NzE5fDA&ixlibrb-4.1.0&q=80&w=1080",
-      "imageHint": "headache pain"
+      "imageUrl": "https://images.unsplash.com/photo-1534157458714-12b135c85349?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZWFkYWNoZXxlbnwwfHx8fDE3NjIyNDA3MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "headache stress"
     },
     {
       "id": "disease-eczema",
       "description": "Close-up of dry, irritated skin.",
-      "imageUrl": "https://images.unsplash.com/photo-1606501190025-f3ad6d3ea6ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkcnklMjBza2lufGVufDB8fHx8MTc2MjA3ODcxOXww&ixlibrb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1606501190025-f3ad6d3ea6ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxEUllfU0tJTnxlbnwwfHx8fDE3NjIyNDA4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "dry skin"
     },
     {
       "id": "disease-acne",
       "description": "Close-up of acne on a person's face.",
-      "imageUrl": "https://images.unsplash.com/photo-1730288951113-9cc087c14b83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhY25lJTIwc2tpbnxlbnwwfHx8fDE3NjIwNzg3MTl8MA&ixlibrb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1551045293-6d9a18548842?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhY25lJTIwc2tpbnxlbnwwfHx8fDE3NjIyNDA4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "acne skin"
     },
     {
@@ -147,19 +147,19 @@
     {
       "id": "disease-arthritis",
       "description": "Close-up of hands showing joint inflammation.",
-      "imageUrl": "https://images.unsplash.com/photo-1687275164561-594d225e0249?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxqb2ludCUyMHBhaW58ZW58MHx8fHwxNzYyMDc4NzE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "joint pain"
+      "imageUrl": "https://images.unsplash.com/photo-1599059818039-abb232474b79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmZsYW1tZWQlMjBqb2ludHN8ZW58MHx8fHwxNzYyMjQwOTQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "inflamed joints"
     },
     {
       "id": "disease-insomnia",
       "description": "Person lying awake in bed at night.",
-      "imageUrl": "https://images.unsplash.com/photo-1674562340980-7a5bbfa3cfb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhd2FrZSUyMG5pZ2h0fGVufDB8fHx8MTc2MjA3ODcxOXww&ixlibrb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkb2N0b3J8ZW58MHx8fHwxNzYyMDg1MDIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "awake night"
     },
     {
       "id": "disease-digestion",
       "description": "Illustration of the digestive system.",
-      "imageUrl": "https://images.unsplash.com/photo-1715529134960-b49e99668dcc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkaWdlc3RpdmUlMjBzeXN0ZW18ZW58MHx8fHwxNzYyMDc4NzE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1534157458714-12b135c85349?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZWFkYWNoZXxlbnwwfHx8fDE3NjIyNDA3MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "digestive system"
     }
   ]
