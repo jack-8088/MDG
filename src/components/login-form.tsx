@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useRouter } from "next/navigation";
@@ -21,7 +22,7 @@ import { useUser } from "@/firebase";
 import { Separator } from "./ui/separator";
 
 const DEMO_PATIENT_EMAIL = 'jane.doe@example.com';
-const DEMO_DOCTOR_EMAIL = 'evelyn.reed@example.com';
+const DEMO_DOCTOR_EMAIL = 'd.g.gholap@example.com';
 const DEMO_ADMIN_EMAIL = 'admin@example.com';
 const DEMO_PASSWORD = 'password123';
 
@@ -29,7 +30,6 @@ export function LoginForm() {
   const router = useRouter();
   const auth = useAuth();
   const { toast } = useToast();
-  const { user, isUserLoading } = useUser();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
@@ -45,8 +45,20 @@ export function LoginForm() {
       if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
         if ( (email === DEMO_PATIENT_EMAIL || email === DEMO_DOCTOR_EMAIL || email === DEMO_ADMIN_EMAIL) && password === DEMO_PASSWORD) {
           try {
-            await createUserWithEmailAndPassword(auth, email, password);
-            // The onAuthStateChanged listener in useUser will handle the redirect.
+            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+            if (userCredential.user) {
+                 toast({
+                    title: "Login Successful",
+                    description: "Redirecting to your dashboard...",
+                });
+                if (userCredential.user.email === DEMO_ADMIN_EMAIL) {
+                    router.push("/dashboard/admin");
+                } else if (userCredential.user.email === DEMO_DOCTOR_EMAIL) {
+                    router.push("/dashboard/doctor");
+                } else {
+                    router.push("/dashboard");
+                }
+            }
             return;
           } catch (creationError: any) {
              console.error("Demo user creation failed:", creationError);
@@ -93,21 +105,22 @@ export function LoginForm() {
       });
     }
   };
+  
+  const { user, isUserLoading } = useUser();
 
   useEffect(() => {
     if (!isUserLoading && user) {
-      toast({
-        title: "Login Successful",
-        description: "Redirecting to your dashboard...",
-      });
-       if (user.email === DEMO_ADMIN_EMAIL) {
-        router.push("/dashboard/admin");
-      } else if (user.email === DEMO_DOCTOR_EMAIL) {
-        router.push("/dashboard/doctor");
-      }
-      else {
-        router.push("/dashboard");
-      }
+        toast({
+            title: "Login Successful",
+            description: "Redirecting to your dashboard...",
+        });
+        if (user.email === DEMO_ADMIN_EMAIL) {
+            router.push("/dashboard/admin");
+        } else if (user.email === DEMO_DOCTOR_EMAIL) {
+            router.push("/dashboard/doctor");
+        } else {
+            router.push("/dashboard");
+        }
     }
   }, [user, isUserLoading, router, toast]);
 

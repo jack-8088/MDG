@@ -42,7 +42,7 @@ function SeedInitialData() {
           }
         };
        
-        const isDoctor = user?.email === 'evelyn.reed@example.com';
+        const isDoctor = user?.email === 'd.g.gholap@example.com';
         if (isDoctor) {
             seedData();
         }
@@ -135,7 +135,7 @@ export default function CaseHistorySelectionPage() {
 
     const { data: doctorPatients, isLoading } = useCollection<DoctorPatient>(doctorPatientsQuery);
 
-    const isDoctor = user?.email === 'evelyn.reed@example.com';
+    const isDoctor = user?.email === 'd.g.gholap@example.com';
 
     const filteredPatients = useMemo(() => {
         if (!doctorPatients) return [];

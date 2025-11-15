@@ -109,7 +109,7 @@ export default function TelehealthPage() {
           Virtual Consultation
         </h1>
         <p className="text-muted-foreground">
-          with Dr. Evelyn Reed - <span className="text-green-600 font-semibold">Live</span>
+          with Dr. Deepesh Gautam Gholap - <span className="text-green-600 font-semibold">Live</span>
         </p>
       </div>
 
@@ -149,7 +149,7 @@ export default function TelehealthPage() {
                 data-ai-hint={mainFeed.imageHint}
                 />
             )}
-            <div className="absolute bottom-1 left-1 bg-black/50 text-white text-xs px-2 py-0.5 rounded">Dr. Evelyn Reed</div>
+            <div className="absolute bottom-1 left-1 bg-black/50 text-white text-xs px-2 py-0.5 rounded">Dr. Deepesh Gautam Gholap</div>
           </div>
         </div>
 
@@ -160,7 +160,7 @@ export default function TelehealthPage() {
             </CardHeader>
             <CardContent className="flex-1 flex flex-col gap-4">
               <div className="flex-1 rounded-lg border p-4 space-y-2 text-sm bg-muted/50">
-                <p><span className="font-semibold text-primary">Dr. Reed:</span> How have you been feeling since our last session?</p>
+                <p><span className="font-semibold text-primary">Dr. Gholap:</span> How have you been feeling since our last session?</p>
                 <p className="text-right"><span className="font-semibold text-accent-foreground">You:</span> Much better, thank you! The headaches are less frequent.</p>
               </div>
               <div className="relative">

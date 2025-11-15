@@ -51,7 +51,7 @@ const accountItems = [
 
 // A simple (and not very secure) way to check roles for the demo.
 // In a real app, this would be based on custom claims or a database lookup.
-const DEMO_DOCTOR_EMAIL = 'evelyn.reed@example.com';
+const DEMO_DOCTOR_EMAIL = 'd.g.gholap@example.com';
 const DEMO_ADMIN_EMAIL = 'admin@example.com';
 
 const useRole = () => {

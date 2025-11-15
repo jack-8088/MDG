@@ -15,16 +15,6 @@ export const patient: Patient = {
 
 export const appointments: Appointment[] = [
   {
-    id: '1',
-    practitioner: 'Dr. Evelyn Reed',
-    specialty: 'Homeopathy',
-    date: '2024-08-15',
-    time: '10:00 AM',
-    status: 'Upcoming',
-    patientName: 'Jane Doe',
-    patientId: '1',
-  },
-  {
     id: '2',
     practitioner: 'Dr. Deepesh Gautam Gholap',
     specialty: 'Homeopathy',
@@ -33,16 +23,6 @@ export const appointments: Appointment[] = [
     status: 'Upcoming',
     patientName: 'John Smith',
     patientId: '2',
-  },
-  {
-    id: '3',
-    practitioner: 'Dr. Evelyn Reed',
-    specialty: 'Homeopathy',
-    date: '2024-07-10',
-    time: '11:00 AM',
-    status: 'Past',
-    patientName: 'Jane Doe',
-    patientId: '1',
   },
   {
     id: '4',
@@ -189,13 +169,6 @@ export const services: Service[] = [
 
 export const doctors: Doctor[] = [
   {
-    id: 'doc1',
-    name: 'Dr. Evelyn Reed',
-    specialty: 'Classical Homeopathy',
-    bio: 'With over 15 years of experience, Dr. Reed is a renowned expert in treating chronic conditions through homeopathy.',
-    avatarUrl: placeholderImages.find(img => img.id === 'doctor-avatar-1')?.imageUrl || '',
-  },
-  {
     id: 'doc2',
     name: 'Dr. Deepesh Gautam Gholap',
     specialty: 'MD(Hom), PGDN, HYPNOSIS, Psychology Counseling',
@@ -333,7 +306,7 @@ export const reviews: Review[] = [
       name: 'Amit Patel',
       avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYWxlJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyMjQwMzM1fDA&ixlib=rb-4.1.0&q=80&w=200',
       rating: 5,
-      review: "A fantastic experience. Dr. Reed took the time to understand my issues completely. The homeopathic treatment has worked wonders for my son's allergies."
+      review: "A fantastic experience. The homeopathic treatment has worked wonders for my son's allergies."
     },
     {
       id: 'rev3',
@@ -361,7 +334,7 @@ export const reviews: Review[] = [
       name: 'Vikram Singh',
       avatarUrl: 'https://images.unsplash.com/photo-1566753323558-f4e0952af115?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYWxlJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyMjQwMzM1fDA&ixlib=rb-4.1.0&q=80&w=200',
       rating: 5,
-      review: "The telehealth consultations are so convenient. Dr. Reed is just as attentive and thorough online as she is in person. A game-changer for my busy schedule."
+      review: "The telehealth consultations are so convenient. A game-changer for my busy schedule."
     },
     {
       id: 'rev7',
@@ -371,4 +344,5 @@ export const reviews: Review[] = [
       review: "A wonderful and holistic approach to healthcare. The entire team makes you feel comfortable. I'm very happy with the progress in my treatment."
     }
   ];
+
 
