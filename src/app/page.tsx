@@ -170,7 +170,6 @@ export default function HomePage() {
         </section>
 
         <section id="doctors" className="relative py-12 md:py-24">
-            <div className="absolute inset-0 bg-background/80 z-0" />
             {doctorsBgImage && (
               <Image
                 src={doctorsBgImage.imageUrl}
@@ -180,30 +179,32 @@ export default function HomePage() {
                 data-ai-hint={doctorsBgImage.imageHint}
               />
             )}
+             <div className="absolute inset-0 bg-background/80 z-0" />
           <div className="relative container mx-auto px-4 md:px-6 flex flex-col items-center">
             <div className="text-center mb-12 max-w-2xl mx-auto">
-              <h2 className="font-headline text-3xl md:text-4xl font-bold">Meet Our Doctors</h2>
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">Meet Our Doctor</h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
-                Our team of experienced and compassionate practitioners is here to guide you on your path to wellness.
+                Our experienced and compassionate practitioner is here to guide you on your path to wellness.
               </p>
             </div>
-            <div className="grid gap-8 md:grid-cols-2 max-w-4xl w-full mx-auto">
+            <div className="max-w-4xl w-full mx-auto">
               {doctors.map((doctor) => (
-                <Card key={doctor.id} className="overflow-hidden text-center bg-background/90">
-                  <div className="bg-primary/20 h-32" />
-                  <div className="flex justify-center -mt-16">
-                    <Avatar className="h-32 w-32 border-4 border-background">
+                <Card key={doctor.id} className="overflow-hidden bg-background/90 md:flex md:items-center">
+                  <div className="md:w-1/3 flex justify-center p-6">
+                    <Avatar className="h-40 w-40 border-4 border-primary/20">
                        <AvatarImage src={doctor.avatarUrl} alt={doctor.name} />
                        <AvatarFallback>{doctor.name.charAt(0)}</AvatarFallback>
                     </Avatar>
                   </div>
-                  <CardHeader>
-                    <CardTitle className="font-headline">{doctor.name}</CardTitle>
-                    <CardDescription className="italic">{doctor.specialty}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground px-4">"{doctor.bio}"</p>
-                  </CardContent>
+                  <div className="md:w-2/3">
+                    <CardHeader className="text-center md:text-left">
+                      <CardTitle className="font-headline">{doctor.name}</CardTitle>
+                      <CardDescription className="italic">{doctor.specialty}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="text-center md:text-left">
+                      <p className="text-sm text-muted-foreground">"{doctor.bio}"</p>
+                    </CardContent>
+                  </div>
                 </Card>
               ))}
             </div>
@@ -445,3 +446,4 @@ export default function HomePage() {
     
 
     
+
