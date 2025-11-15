@@ -171,7 +171,7 @@ export default function HomePage() {
         <section id="doctors" className="relative py-12 md:py-24">
             {servicesBgImage && (
               <Image
-                src={servicesBgImage.imageUrl}
+                src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdGV0aG9zY29wZXxlbnwwfHx8fDE3NjIwODUwMjF8MA&ixlib=rb-4.1.0&q=80&w=1080"
                 alt={servicesBgImage.description}
                 fill
                 className="object-cover object-center opacity-10"
@@ -188,7 +188,7 @@ export default function HomePage() {
             </div>
             <div className="max-w-4xl w-full mx-auto">
               {doctors.map((doctor) => (
-                <Card key={doctor.id} className="overflow-hidden bg-card/90 md:flex md:items-center">
+                <Card key={doctor.id} className="overflow-hidden bg-green-100/30 dark:bg-green-900/30 md:flex md:items-center">
                   <div className="md:w-1/3 flex justify-center p-6">
                     <Avatar className="h-40 w-40 border-4 border-primary/20">
                        <AvatarImage src={doctor.avatarUrl} alt={doctor.name} />
@@ -445,5 +445,6 @@ export default function HomePage() {
     
 
     
+
 
 
