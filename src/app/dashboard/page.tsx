@@ -134,7 +134,7 @@ function PatientDashboard() {
 
 export default function DashboardPage() {
   const role = useRole();
-  const { isUserLoading } = useUser();
+  const { user, isUserLoading } = useUser();
 
   if (isUserLoading) {
     return <div>Loading...</div>; // Or a proper skeleton loader

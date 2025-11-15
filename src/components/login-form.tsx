@@ -102,7 +102,10 @@ export function LoginForm() {
       });
        if (user.email === DEMO_ADMIN_EMAIL) {
         router.push("/dashboard/admin");
-      } else {
+      } else if (user.email === DEMO_DOCTOR_EMAIL) {
+        router.push("/dashboard/doctor");
+      }
+      else {
         router.push("/dashboard");
       }
     }
