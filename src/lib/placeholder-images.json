@@ -45,8 +45,8 @@
     {
       "id": "doctor-avatar-2",
       "description": "Avatar for Dr. Deepesh Gautam Gholap",
-      "imageUrl": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYW4lMjBkb2N0b3J8ZW58MHx8fHwxNzYyMDEzMjA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "male doctor"
+      "imageUrl": "https://images.unsplash.com/photo-1550831107-1553da8c8464?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYWxlJTIwZG9jdG9yfGVufDB8fHx8MTc2MjAxMzIwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "male doctor abstract"
     },
     {
       "id": "doctor-avatar-3",
@@ -104,63 +104,63 @@
     },
     {
       "id": "disease-common-cold",
-      "description": "Person sneezing into a tissue.",
-      "imageUrl": "https://images.unsplash.com/photo-1623381622378-6f14815a1376?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzbGVlcCUyMHRpc3N1ZXxlbnwwfHx8fDE3NjIyNDA3MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "sleep tissue"
+      "description": "A cup of herbal tea with lemon and ginger.",
+      "imageUrl": "https://images.unsplash.com/photo-1556742053-99d36a71d4b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZXJiYWwlMjB0ZWF8ZW58MHx8fHwxNzYyNDExNDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "herbal tea"
     },
     {
       "id": "disease-flu",
-      "description": "Person in bed with a thermometer.",
-      "imageUrl": "https://images.unsplash.com/photo-1628348068343-9113998abe12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzaWNrJTIwcGVyc29ufGVufDB8fHx8MTc2MjI0MDcxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "sick person"
+      "description": "Person resting on a couch under a blanket.",
+      "imageUrl": "https://images.unsplash.com/photo-1584735924151-2a6270b55a24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZXN0aW5nJTIwY291Y2h8ZW58MHx8fHwxNzYyNDExNDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "resting couch"
     },
     {
       "id": "disease-allergies",
-      "description": "Field of flowers representing pollen allergies.",
-      "imageUrl": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYWlzeSUyMGZpZWxkfGVufDB8fHx8MTc2MjI0MDcxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "daisy field"
+      "description": "Close-up of a bee on a flower, representing allergens.",
+      "imageUrl": "https://images.unsplash.com/photo-1594998703833-29471b483472?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiaW9sb2d5fGVufDB8fHx8MTc2MjQxMTQ1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "biology nature"
     },
     {
       "id": "disease-headache",
-      "description": "Person holding their head in pain.",
-      "imageUrl": "https://images.unsplash.com/photo-1534157458714-12b135c85349?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZWFkYWNoZXxlbnwwfHx8fDE3NjIyNDA3MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "headache stress"
+      "description": "A serene, calm image of water ripples.",
+      "imageUrl": "https://images.unsplash.com/photo-1607505822365-88571447291f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYWxtJTIwd2F0ZXJ8ZW58MHx8fHwxNzYyNDExNDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "calm water"
     },
     {
       "id": "disease-eczema",
-      "description": "Close-up of dry, irritated skin.",
-      "imageUrl": "https://images.unsplash.com/photo-1606501190025-f3ad6d3ea6ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxEUllfU0tJTnxlbnwwfHx8fDE3NjIyNDA4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "dry skin"
+      "description": "Close-up of a green leaf with water droplets, signifying gentle skincare.",
+      "imageUrl": "https://images.unsplash.com/photo-1598451812879-136a8d63a992?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncmVlbiUyMGxlYWZ8ZW58MHx8fHwxNzYyNDExNDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "green leaf"
     },
     {
       "id": "disease-acne",
-      "description": "Close-up of acne on a person's face.",
-      "imageUrl": "https://images.unsplash.com/photo-1551045293-6d9a18548842?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhY25lJTIwc2tpbnxlbnwwfHx8fDE3NjIyNDA4MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "acne skin"
+      "description": "A clear, abstract image of water bubbles, representing clean skin.",
+      "imageUrl": "https://images.unsplash.com/photo-1610279183353-851e3674b09c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZWZyZXNoaW5nJTIwd2F0ZXJ8ZW58MHx8fHwxNzYyNDExNDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "refreshing water"
     },
     {
       "id": "disease-asthma",
-      "description": "Person using an asthma inhaler.",
-      "imageUrl": "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhc3RobWElMjBpbmhhbGVyfGVufDB8fHx8MTc2MjI0MDUzNXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "asthma inhaler"
+      "description": "An open window with a gentle breeze, symbolizing fresh air.",
+      "imageUrl": "https://images.unsplash.com/photo-1587502537104-e3497931b674?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmcmVzaCUyMGFpcnxlbnwwfHx8fDE3NjI0MTE4NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fresh air"
     },
     {
       "id": "disease-arthritis",
-      "description": "Close-up of hands showing joint inflammation.",
-      "imageUrl": "https://images.unsplash.com/photo-1599059818039-abb232474b79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmZsYW1tZWQlMjBqb2ludHN8ZW58MHx8fHwxNzYyMjQwOTQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "inflamed joints"
+      "description": "Abstract image of smooth, stacked stones, representing balance and stability.",
+      "imageUrl": "https://images.unsplash.com/photo-1540350394557-8d14e1cc97f9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYWxhbmNlJTIwc3RvbmVzfGVufDB8fHx8MTc2MjQxMTg1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "balance stones"
     },
     {
       "id": "disease-insomnia",
-      "description": "Person lying awake in bed at night.",
-      "imageUrl": "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkb2N0b3J8ZW58MHx8fHwxNzYyMDg1MDIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "awake night"
+      "description": "A calm, starry night sky.",
+      "imageUrl": "https://images.unsplash.com/photo-1536746803557-98c39c2b4e84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdGFycnklMjBuaWdodHxlbnwwfHx8fDE3NjI0MTE4NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "starry night"
     },
     {
       "id": "disease-digestion",
-      "description": "Illustration of the digestive system.",
-      "imageUrl": "https://images.unsplash.com/photo-1534157458714-12b135c85349?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZWFkYWNoZXxlbnwwfHx8fDE3NjIyNDA3MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "digestive system"
+      "description": "A healthy, vibrant salad in a bowl.",
+      "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZWFsdGh5JTIwZm9vZHxlbnwwfHx8fDE3NjI0MTE4NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "healthy food"
     }
   ]
 }
