@@ -15,8 +15,8 @@
     {
       "id": "doctor-background",
       "description": "A clean, modern, and professional-looking medical clinic waiting room.",
-      "imageUrl": "https://images.unsplash.com/photo-1556742512-1f480def2849?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtZWRpY2FsJTIwb2ZmaWNlfGVufDB8fHx8MTc2MjQwNTQ3OXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "medical office"
+      "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdGV0aG9zY29wZXxlbnwwfHx8fDE3NjIwODUwMjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stethoscope medical"
     },
     {
       "id": "login-background",
@@ -103,64 +103,64 @@
       "imageHint": "yellow crystal"
     },
     {
-      "id": "disease-common-cold",
-      "description": "A cup of herbal tea with lemon and ginger.",
-      "imageUrl": "https://images.unsplash.com/photo-1556742053-99d36a71d4b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZXJiYWwlMjB0ZWF8ZW58MHx8fHwxNzYyNDExNDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "herbal tea"
+      "id": "condition-common-cold",
+      "description": "A person with a red nose, holding a tissue.",
+      "imageUrl": "https://images.unsplash.com/photo-1642622582824-478680588e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y29tbW9uJTIwY29sZHxlbnwwfHx8fDE3NjMyMTgzNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "common cold"
     },
     {
-      "id": "disease-flu",
-      "description": "Person resting on a couch under a blanket.",
-      "imageUrl": "https://images.unsplash.com/photo-1584735924151-2a6270b55a24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZXN0aW5nJTIwY291Y2h8ZW58MHx8fHwxNzYyNDExNDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "resting couch"
+      "id": "condition-flu",
+      "description": "A person looking unwell, resting in bed.",
+      "imageUrl": "https://images.unsplash.com/photo-1706478105462-e302fd91f349?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxpbmZsdWVuemElMjBmbHV8ZW58MHx8fHwxNzYzMjE4MzYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "influenza flu"
     },
     {
-      "id": "disease-allergies",
-      "description": "Close-up of a bee on a flower, representing allergens.",
-      "imageUrl": "https://images.unsplash.com/photo-1594998703833-29471b483472?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiaW9sb2d5fGVufDB8fHx8MTc2MjQxMTQ1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "biology nature"
+      "id": "condition-allergies",
+      "description": "A field of flowers with pollen visible in the air.",
+      "imageUrl": "https://images.unsplash.com/photo-1639996741610-73deb766db7b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwb2xsZW4lMjBhbGxlcmdpZXN8ZW58MHx8fHwxNzYzMjE4MzYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pollen allergies"
     },
     {
-      "id": "disease-headache",
-      "description": "A serene, calm image of water ripples.",
-      "imageUrl": "https://images.unsplash.com/photo-1607505822365-88571447291f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYWxtJTIwd2F0ZXJ8ZW58MHx8fHwxNzYyNDExNDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "calm water"
+      "id": "condition-headache",
+      "description": "A person holding their temples, looking stressed.",
+      "imageUrl": "https://images.unsplash.com/photo-1760089663623-192a1b0a4120?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZWFkYWNoZSUyMHN0cmVzc3xlbnwwfHx8fDE3NjMyMTgzNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "headache stress"
     },
     {
-      "id": "disease-eczema",
-      "description": "Close-up of a green leaf with water droplets, signifying gentle skincare.",
-      "imageUrl": "https://images.unsplash.com/photo-1598451812879-136a8d63a992?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncmVlbiUyMGxlYWZ8ZW58MHx8fHwxNzYyNDExNDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "green leaf"
+      "id": "condition-eczema",
+      "description": "A close-up of dry, irritated skin.",
+      "imageUrl": "https://images.unsplash.com/photo-1758605456893-f4938d525855?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c2tpbiUyMGVjemVtYXxlbnwwfHx8fDE3NjMxOTY5NzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "skin eczema"
     },
     {
-      "id": "disease-acne",
-      "description": "A clear, abstract image of water bubbles, representing clean skin.",
-      "imageUrl": "https://images.unsplash.com/photo-1610279183353-851e3674b09c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZWZyZXNoaW5nJTIwd2F0ZXJ8ZW58MHx8fHwxNzYyNDExNDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "refreshing water"
+      "id": "condition-acne",
+      "description": "A teenager's face with some pimples.",
+      "imageUrl": "https://images.unsplash.com/photo-1729701823810-79d8417053a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhY25lJTIwc2tpbnxlbnwwfHx8fDE3NjMyMTgzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "acne skin"
     },
     {
-      "id": "disease-asthma",
-      "description": "An open window with a gentle breeze, symbolizing fresh air.",
-      "imageUrl": "https://images.unsplash.com/photo-1587502537104-e3497931b674?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmcmVzaCUyMGFpcnxlbnwwfHx8fDE3NjI0MTE4NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "fresh air"
+      "id": "condition-asthma",
+      "description": "An inhaler against a neutral background.",
+      "imageUrl": "https://images.unsplash.com/photo-1733151340970-d7e20865218f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhc3RobWElMjBpbmhhbGVyfGVufDB8fHx8MTc2MzE5NDQ2OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "asthma inhaler"
     },
     {
-      "id": "disease-arthritis",
-      "description": "Abstract image of smooth, stacked stones, representing balance and stability.",
-      "imageUrl": "https://images.unsplash.com/photo-1540350394557-8d14e1cc97f9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYWxhbmNlJTIwc3RvbmVzfGVufDB8fHx8MTc2MjQxMTg1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "balance stones"
+      "id": "condition-arthritis",
+      "description": "An elderly person's hands showing signs of arthritis.",
+      "imageUrl": "https://images.unsplash.com/photo-1602694518213-e3a6bde94243?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhcnRocml0aXMlMjBoYW5kc3xlbnwwfHx8fDE3NjMyMTgzNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "arthritis hands"
     },
     {
-      "id": "disease-insomnia",
-      "description": "A calm, starry night sky.",
-      "imageUrl": "https://images.unsplash.com/photo-1536746803557-98c39c2b4e84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdGFycnklMjBuaWdodHxlbnwwfHx8fDE3NjI0MTE4NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "starry night"
+      "id": "condition-insomnia",
+      "description": "A person lying in bed, awake and looking at the ceiling.",
+      "imageUrl": "https://images.unsplash.com/photo-1618517047922-d18a5a36c109?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxpbnNvbW5pYSUyMHNsZWVwfGVufDB8fHx8MTc2MzIxODM2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "insomnia sleep"
     },
     {
-      "id": "disease-digestion",
-      "description": "A healthy, vibrant salad in a bowl.",
-      "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZWFsdGh5JTIwZm9vZHxlbnwwfHx8fDE3NjI0MTE4NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "healthy food"
+      "id": "condition-digestion",
+      "description": "A person holding their stomach in discomfort.",
+      "imageUrl": "https://images.unsplash.com/photo-1715111183886-5048b76cc917?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkaWdlc3Rpb24lMjBwYWlufGVufDB8fHx8MTc2MzIxODM2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digestion pain"
     }
   ]
 }
