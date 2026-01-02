@@ -24,7 +24,7 @@ export default function LoginPage() {
       )}
       <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
       <div className="relative z-10 flex flex-col items-center space-y-4 text-center text-primary-foreground [text-shadow:0_2px_4px_rgba(0,0,0,0.4)]">
-        <Icons.logo className="h-16 w-16" />
+        <Image src="/logo.png" alt="M.D.G Multi-Speciality Logo" width={64} height={64} className="h-16 w-16" />
         <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
           M.D.G Multi-Speciality
         </h1>
