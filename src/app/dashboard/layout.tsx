@@ -23,9 +23,9 @@ export default function DashboardLayout({
         <SidebarHeader>
           <div className="flex items-center gap-2 p-2">
             <Link href="/dashboard" className='flex items-center gap-2'>
-              <Image src="/logo.png" alt="M.D.G Multi-Speciality Logo" width={32} height={32} />
+              <Image src="/logo.png" alt="HomeoCare Hub Logo" width={32} height={32} />
                <span className="font-headline text-lg font-semibold">
-                M.D.G Multi-Speciality
+                HomeoCare Hub
               </span>
             </Link>
           </div>
