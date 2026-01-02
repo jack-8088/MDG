@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import { useUser } from '@/firebase';
+import Image from 'next/image';
 
 const patientNavItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },

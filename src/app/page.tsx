@@ -59,7 +59,7 @@ export default function HomePage() {
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
         <div className="container mx-auto flex h-16 items-center px-4 md:px-6">
           <Link href="/" className="flex items-center gap-2 mr-auto">
-            <Icons.logo className="h-8 w-8 text-primary" />
+            <Image src="/logo.png" alt="M.D.G Multi-Speciality Logo" width={40} height={40} />
             <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi-Speciality</span>
           </Link>
           
@@ -457,6 +457,7 @@ export default function HomePage() {
     
 
     
+
 
 
 

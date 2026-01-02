@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/sidebar';
 import { DashboardNav } from '@/components/dashboard-nav';
 import { UserNav } from '@/components/user-nav';
-import { Icons } from '@/components/icons';
+import Image from 'next/image';
 import Link from 'next/link';
 
 export default function DashboardLayout({
@@ -22,12 +22,12 @@ export default function DashboardLayout({
       <Sidebar>
         <SidebarHeader>
           <div className="flex items-center gap-2 p-2">
-            <Link href="/dashboard">
-              <Icons.logo className="h-8 w-8 text-primary" />
+            <Link href="/dashboard" className='flex items-center gap-2'>
+              <Image src="/logo.png" alt="M.D.G Multi-Speciality Logo" width={32} height={32} />
+               <span className="font-headline text-lg font-semibold">
+                M.D.G Multi-Speciality
+              </span>
             </Link>
-            <span className="font-headline text-lg font-semibold">
-              M.D.G Multi-Speciality
-            </span>
           </div>
         </SidebarHeader>
         <SidebarContent>
