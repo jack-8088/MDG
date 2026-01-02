@@ -25,6 +25,7 @@ import { StarRating } from '@/components/ui/star-rating';
 import Autoplay from "embla-carousel-autoplay"
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const { placeholderImages } = placeholderData;
 
@@ -170,11 +171,11 @@ export default function HomePage() {
 
         <section id="doctors" className="relative py-12 md:py-24">
             <Image
-              src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdGV0aG9zY29wZXxlbnwwfHx8fDE3NjIwODUwMjF8MA&ixlib=rb-4.1.0&q=80&w=1080"
+              src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzdGV0aG9zY29wZXxlbnwwfHx8fDE3NjM0MDQxMjd8MA&ixlib=rb-4.1.0&q=80&w=1080"
               alt="Background image of a stethoscope"
               fill
               className="object-cover object-center opacity-10"
-              data-ai-hint="stethoscope medical"
+              data-ai-hint="stethoscope medical abstract"
             />
              <div className="absolute inset-0 bg-background/80 z-0" />
           <div className="relative container mx-auto px-4 md:px-6 flex flex-col items-center">
@@ -311,7 +312,7 @@ export default function HomePage() {
                             <Label htmlFor="email">Email</Label>
                             <Input id="email" type="email" placeholder="john@example.com" />
                         </div>
-                        <div className="space-y-2 md:col-span-2">
+                        <div className="space-y-2">
                             <Label htmlFor="date">Preferred Date</Label>
                             <Popover>
                                 <PopoverTrigger asChild>
@@ -335,6 +336,21 @@ export default function HomePage() {
                                 />
                                 </PopoverContent>
                             </Popover>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="time">Preferred Time</Label>
+                            <Select>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Select a time slot" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="10:00">10:00 AM - 11:00 AM</SelectItem>
+                                    <SelectItem value="11:00">11:00 AM - 12:00 PM</SelectItem>
+                                    <SelectItem value="12:00">12:00 PM - 01:00 PM</SelectItem>
+                                    <SelectItem value="15:00">03:00 PM - 04:00 PM</SelectItem>
+                                    <SelectItem value="16:00">04:00 PM - 05:00 PM</SelectItem>
+                                </SelectContent>
+                            </Select>
                         </div>
                         <div className="space-y-2 md:col-span-2">
                              <Label htmlFor="message">Reason for Appointment</Label>
@@ -440,6 +456,7 @@ export default function HomePage() {
     
 
     
+
 
 
 
