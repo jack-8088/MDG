@@ -62,11 +62,7 @@ export default function HomePage() {
             <Icons.logo className="h-8 w-8 text-primary" />
             <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi-Speciality</span>
           </Link>
-          <nav className="hidden items-center gap-4 text-sm font-medium md:flex lg:gap-6">
-            {navLinks.map(link => (
-                <Link key={link.href} href={link.href} className="hover:text-primary transition-colors">{link.label}</Link>
-            ))}
-          </nav>
+          
           <div className="flex items-center ml-auto gap-2">
             <ThemeToggle />
              <div className="md:hidden">
@@ -101,6 +97,11 @@ export default function HomePage() {
             </Button>
           </div>
         </div>
+        <nav className="hidden items-center justify-center gap-4 text-sm font-medium md:flex lg:gap-6 bg-secondary/50 py-2 border-b">
+            {navLinks.map(link => (
+                <Link key={link.href} href={link.href} className="hover:text-primary transition-colors px-3 py-1 rounded-md">{link.label}</Link>
+            ))}
+        </nav>
       </header>
 
       <main className="flex-1">
@@ -456,6 +457,7 @@ export default function HomePage() {
     
 
     
+
 
 
 
