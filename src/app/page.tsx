@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import Link from 'next/link';
@@ -59,7 +58,6 @@ export default function HomePage() {
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
         <div className="container mx-auto flex h-16 items-center px-4 md:px-6 justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <Image src="https://storage.googleapis.com/studioprompt-helper-images/mdg-clinic-logo.jpg" alt="M.D.G Multi Specialty Health Clinic Logo" width={40} height={40} className="rounded-full" />
             <span className="font-headline text-lg font-bold whitespace-nowrap text-center">M.D.G Multi Specialty Health Clinic</span>
           </Link>
           
@@ -105,6 +103,12 @@ export default function HomePage() {
       </header>
 
       <main className="flex-1">
+        <section className="py-6 bg-secondary">
+          <div className="container mx-auto flex justify-center">
+             <Image src="https://storage.googleapis.com/studioprompt-helper-images/mdg-clinic-logo.jpg" alt="M.D.G Multi Specialty Health Clinic Logo" width={150} height={150} className="rounded-full" />
+          </div>
+        </section>
+
         <section className="relative h-[60vh] flex items-center justify-center text-center text-white">
           {heroImage && 
             <Image
@@ -474,3 +478,6 @@ export default function HomePage() {
 
 
 
+
+
+    
