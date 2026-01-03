@@ -196,7 +196,8 @@ service cloud.firestore {
       * @description Manages case histories, with access restricted to the associated patient and doctor, as well as admins.
       * @path /caseHistories/{caseHistoryId}
       * @allow (create) The doctor associated with the case history or an admin can create it.
-      * @allow (get, list) The patient, the doctor, or an admin can read the case history.
+      * @allow (get) The patient, the doctor, or an admin can read the case history.
+      * @allow (list) The doctor or an admin can list case histories.
       * @allow (update, delete) Only the doctor associated with the case history or an admin can update or delete it, and the document must exist.
       * @principle Restricts access to case histories to relevant parties.
       */
