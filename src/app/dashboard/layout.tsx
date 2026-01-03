@@ -22,8 +22,8 @@ export default function DashboardLayout({
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <Link href="/dashboard" className='flex items-center justify-center gap-2 p-2'>
-            <Image src="https://storage.googleapis.com/studioprompt-helper-images/final-logo.png" alt="M.D.G Multi Specialty Health Clinic Logo" width={32} height={32} className="rounded-md" />
+          <Link href="/dashboard" className='flex flex-col items-center justify-center gap-2 p-2'>
+            <Image src="https://storage.googleapis.com/studioprompt-helper-images/mdg-clinic-logo.jpg" alt="M.D.G Multi Specialty Health Clinic Logo" width={40} height={40} className="rounded-full" />
              <span className="font-headline text-xl font-semibold text-center">
               M.D.G Multi Specialty Health Clinic
             </span>
