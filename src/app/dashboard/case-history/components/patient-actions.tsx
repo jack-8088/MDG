@@ -27,10 +27,16 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import type { DoctorPatient, FirebasePatient } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
-import { PlusCircle, Trash2, Edit } from 'lucide-react';
+import { PlusCircle, Trash2, Edit, Calendar as CalendarIcon } from 'lucide-react';
 import { addDoc, collection, doc, serverTimestamp, setDoc, deleteDoc } from 'firebase/firestore';
 import { useFirestore, useUser } from '@/firebase';
 import React, { useState } from 'react';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
+import { Calendar } from '@/components/ui/calendar';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
 
 type PatientActionsProps = {
     mode: 'add' | 'edit' | 'remove';
@@ -44,7 +50,9 @@ export function PatientActions({ mode, children, patient }: PatientActionsProps)
     const { user } = useUser();
     
     const [name, setName] = useState(patient?.name || '');
-    const [lastVisit, setLastVisit] = useState(patient?.lastVisit || '');
+    const [date, setDate] = useState<Date | undefined>(patient?.lastVisit ? new Date(patient.lastVisit) : new Date());
+    const [status, setStatus] = useState<'New' | 'Ongoing' | 'Past'>(patient?.lastActivity || 'New');
+
 
     const handleAction = async () => {
         if (!user || !firestore) {
@@ -52,21 +60,27 @@ export function PatientActions({ mode, children, patient }: PatientActionsProps)
             return;
         }
 
+        if (!name || !date) {
+            toast({ variant: 'destructive', title: 'Error', description: 'Please fill out all fields.' });
+            return;
+        }
+
         const doctorPatientsCollection = collection(firestore, 'doctors', user.uid, 'patients');
+        const lastVisit = format(date, 'yyyy-MM-dd');
 
         try {
             if (mode === 'add') {
                 const newPatient: Omit<FirebasePatient, 'id'> = {
                     name,
                     lastVisit,
-                    lastActivity: 'New',
+                    lastActivity: status,
                     avatarUrl: `https://picsum.photos/seed/${name.replace(/\s/g, '')}/200/200`
                 };
                 await addDoc(doctorPatientsCollection, newPatient);
                 toast({ title: 'Patient Added', description: `${name} has been added to your patient list.` });
             } else if (mode === 'edit' && patient) {
                 const patientRef = doc(firestore, 'doctors', user.uid, 'patients', patient.id);
-                await setDoc(patientRef, { name, lastVisit }, { merge: true });
+                await setDoc(patientRef, { name, lastVisit, lastActivity: status }, { merge: true });
                 toast({ title: 'Patient Updated', description: `Details for ${name} have been updated.` });
             } else if (mode === 'remove' && patient) {
                 const patientRef = doc(firestore, 'doctors', user.uid, 'patients', patient.id);
@@ -121,9 +135,43 @@ export function PatientActions({ mode, children, patient }: PatientActionsProps)
                         <Label htmlFor="name" className="text-right">Name</Label>
                         <Input id="name" value={name} onChange={(e) => setName(e.target.value)} className="col-span-3" />
                     </div>
+                     <div className="grid grid-cols-4 items-center gap-4">
+                        <Label htmlFor="status" className="text-right">Case Status</Label>
+                        <Select onValueChange={(value: 'New' | 'Ongoing' | 'Past') => setStatus(value)} defaultValue={status}>
+                            <SelectTrigger className="col-span-3">
+                                <SelectValue placeholder="Select case status" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="New">New</SelectItem>
+                                <SelectItem value="Ongoing">Ongoing</SelectItem>
+                                <SelectItem value="Past">Past</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
                     <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="lastVisit" className="text-right">Last Visit</Label>
-                        <Input id="lastVisit" type="date" value={lastVisit} onChange={(e) => setLastVisit(e.target.value)} className="col-span-3" />
+                        <Popover>
+                            <PopoverTrigger asChild>
+                                <Button
+                                variant={"outline"}
+                                className={cn(
+                                    "col-span-3 justify-start text-left font-normal",
+                                    !date && "text-muted-foreground"
+                                )}
+                                >
+                                <CalendarIcon className="mr-2 h-4 w-4" />
+                                {date ? format(date, "PPP") : <span>Pick a date</span>}
+                                </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0">
+                                <Calendar
+                                mode="single"
+                                selected={date}
+                                onSelect={setDate}
+                                initialFocus
+                                />
+                            </PopoverContent>
+                        </Popover>
                     </div>
                 </div>
                 <DialogFooter>
