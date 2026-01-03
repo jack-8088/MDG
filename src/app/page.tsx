@@ -105,7 +105,7 @@ export default function HomePage() {
       <main className="flex-1">
         <section className="py-6 bg-secondary">
           <div className="container mx-auto flex justify-center">
-             <Image src="https://storage.googleapis.com/studioprompt-helper-images/mdg-clinic-logo.jpg" alt="M.D.G Multi Specialty Health Clinic Logo" width={150} height={150} className="rounded-full" />
+             <div className="flex h-[150px] w-[150px] items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-5xl">MDG</div>
           </div>
         </section>
 

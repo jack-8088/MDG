@@ -24,7 +24,7 @@ export default function LoginPage() {
       )}
       <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
       <div className="relative z-10 flex flex-col items-center space-y-4 text-center text-primary-foreground [text-shadow:0_2px_4px_rgba(0,0,0,0.4)]">
-        <Image src="https://storage.googleapis.com/studioprompt-helper-images/mdg-clinic-logo.jpg" alt="M.D.G Multi Specialty Health Clinic Logo" width={64} height={64} className="h-16 w-16 rounded-full" />
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-2xl">MDG</div>
         <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl text-center">
           M.D.G Multi Specialty Health Clinic
         </h1>

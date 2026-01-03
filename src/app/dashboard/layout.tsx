@@ -11,7 +11,6 @@ import {
 } from '@/components/ui/sidebar';
 import { DashboardNav } from '@/components/dashboard-nav';
 import { UserNav } from '@/components/user-nav';
-import Image from 'next/image';
 import Link from 'next/link';
 
 export default function DashboardLayout({
@@ -24,7 +23,7 @@ export default function DashboardLayout({
       <Sidebar>
         <SidebarHeader>
           <Link href="/dashboard" className='flex flex-col items-center justify-center gap-2 p-2'>
-            <Image src="https://storage.googleapis.com/studioprompt-helper-images/mdg-clinic-logo.jpg" alt="M.D.G Multi Specialty Health Clinic Logo" width={40} height={40} className="rounded-full" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">MDG</div>
              <span className="font-headline text-xl font-semibold text-center">
               M.D.G Multi Specialty Health Clinic
             </span>
