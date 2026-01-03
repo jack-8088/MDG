@@ -57,13 +57,13 @@ export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
-        <div className="container mx-auto flex h-16 items-center px-4 md:px-6">
-          <Link href="/" className="flex items-center gap-2 mr-auto">
+        <div className="container mx-auto flex h-16 items-center px-4 md:px-6 justify-between">
+          <Link href="/" className="flex items-center gap-2">
             <Image src="https://picsum.photos/seed/1/40/40" alt="M.D.G Multi Specialty Health Clinic Logo" width={40} height={40} className="rounded-md" />
-            <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi Specialty Health Clinic</span>
+            <span className="font-headline text-2xl font-bold whitespace-nowrap">M.D.G Multi Specialty Health Clinic</span>
           </Link>
           
-          <div className="flex items-center ml-auto gap-2">
+          <div className="flex items-center gap-2">
             <ThemeToggle />
              <div className="md:hidden">
                 <Sheet>
@@ -457,6 +457,7 @@ export default function HomePage() {
     
 
     
+
 
 
 
