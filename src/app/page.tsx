@@ -59,8 +59,8 @@ export default function HomePage() {
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b">
         <div className="container mx-auto flex h-16 items-center px-4 md:px-6">
           <Link href="/" className="flex items-center gap-2 mr-auto">
-            <Image src="https://picsum.photos/seed/logo/40/40" alt="M.D.G Multi-Speciality Logo" width={40} height={40} className="rounded-md" />
-            <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi-Speciality</span>
+            <Image src="https://picsum.photos/seed/1/40/40" alt="M.D.G Multi Specialty Health Clinic Logo" width={40} height={40} className="rounded-md" />
+            <span className="font-headline text-xl font-bold whitespace-nowrap">M.D.G Multi Specialty Health Clinic</span>
           </Link>
           
           <div className="flex items-center ml-auto gap-2">
@@ -77,7 +77,7 @@ export default function HomePage() {
                         <SheetHeader>
                             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                             <SheetDescription className="sr-only">
-                                Main navigation links for the M.D.G Multi-Speciality website.
+                                Main navigation links for the M.D.G Multi Specialty Health Clinic website.
                             </SheetDescription>
                         </SheetHeader>
                         <div className="flex flex-col gap-4 p-6">
@@ -439,7 +439,7 @@ export default function HomePage() {
 
       <footer className="bg-background border-t">
         <div className="container mx-auto py-6 px-4 md:px-6 text-center text-muted-foreground text-sm">
-          <p>&copy; {new Date().getFullYear()} M.D.G Multi-Speciality. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} M.D.G Multi Specialty Health Clinic. All rights reserved.</p>
         </div>
       </footer>
     </div>
@@ -457,6 +457,7 @@ export default function HomePage() {
     
 
     
+
 
 
 

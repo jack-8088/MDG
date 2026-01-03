@@ -1,6 +1,6 @@
 
 /**
- * @fileoverview Firestore Security Rules for M.D.G Multi-Speciality (HomeoCare Hub).
+ * @fileoverview Firestore Security Rules for M.D.G Multi Specialty Health Clinic.
  *
  * Core Philosophy:
  * This ruleset prioritizes a secure, role-based access control model.

@@ -8,7 +8,7 @@ import { Inter, Playfair_Display } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'M.D.G Multi-Speciality',
+  title: 'M.D.G Multi Specialty Health Clinic',
   description: 'A modern patient portal for homeopathic care, appointment scheduling, and telehealth.',
 };
 

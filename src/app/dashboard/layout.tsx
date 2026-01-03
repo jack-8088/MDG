@@ -23,9 +23,9 @@ export default function DashboardLayout({
       <Sidebar>
         <SidebarHeader>
           <Link href="/dashboard" className='flex items-center gap-2 p-2'>
-            <Image src="https://picsum.photos/seed/logo/32/32" alt="M.D.G Multi-Speciality Logo" width={32} height={32} className="rounded-md" />
+            <Image src="https://picsum.photos/seed/1/32/32" alt="M.D.G Multi Specialty Health Clinic Logo" width={32} height={32} className="rounded-md" />
              <span className="font-headline text-lg font-semibold">
-              M.D.G Multi-Speciality
+              M.D.G Multi Specialty Health Clinic
             </span>
           </Link>
         </SidebarHeader>
